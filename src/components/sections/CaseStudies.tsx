@@ -23,7 +23,7 @@ const CASES: { key: CaseKey; liveUrl?: string; stack: string[] }[] = [
   },
   {
     key: "nutrichips",
-    stack: ["Next.js", "PWA", "Tailwind"],
+    stack: ["Next.js", "Firebase", "WhatsApp API", "PWA"],
   },
 ];
 

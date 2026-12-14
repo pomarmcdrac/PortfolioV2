@@ -134,20 +134,20 @@ export default function BookingPage() {
       glow: "rgba(168, 85, 247, 0.4)",
     },
     {
-      id: "hire",
-      name: t.booking.topics.hire,
-      duration: "60 min",
-      icon: "🤝",
-      description: t.booking.topics.hireDesc,
-      glow: "rgba(34, 197, 94, 0.4)",
-    },
-    {
       id: "consultation",
       name: t.booking.topics.consultation,
       duration: "15 min",
       icon: "💡",
       description: t.booking.topics.consultationDesc,
       glow: "rgba(234, 179, 8, 0.4)",
+    },
+    {
+      id: "hire",
+      name: t.booking.topics.hire,
+      duration: "60 min",
+      icon: "🤝",
+      description: t.booking.topics.hireDesc,
+      glow: "rgba(34, 197, 94, 0.4)",
     },
   ];
 

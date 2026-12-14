@@ -8,19 +8,14 @@ import {
 } from "@/data/projects";
 import ProjectCard from "@/components/projects/ProjectCard";
 import TechMarquee from "@/components/sections/TechMarquee";
-import { getProjects, getAbout } from "@/lib/api";
+import { getProjects } from "@/lib/api";
 import ExperienceTimeline from "@/components/sections/ExperienceTimeline";
 import Services from "@/components/sections/Services";
 import ContactCTA from "@/components/sections/ContactCTA";
+import CaseStudies from "@/components/sections/CaseStudies";
+import Process from "@/components/sections/Process";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Rocket,
-  CalendarCheck,
-  Globe,
-  Smartphone,
-  Cpu,
-  ShieldCheck,
-} from "lucide-react";
+import { Rocket, CalendarCheck, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useEffect } from "react";
 
@@ -30,40 +25,16 @@ export default function Home() {
   const [projectsList, setProjectsList] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const [isApiOffline, setIsApiOffline] = useState(false);
-  const [aboutData, setAboutData] = useState<any>(null);
 
   useEffect(() => {
     async function loadData() {
       setLoading(true);
       try {
-        const [projectsRes, aboutRes] = await Promise.allSettled([
-          getProjects(language),
-          getAbout(language),
-        ]);
-
-        if (projectsRes.status === "fulfilled") {
-          setProjectsList(projectsRes.value);
-          setIsApiOffline(false);
-        } else {
-          console.warn(
-            "API Projects Error: Usando datos estáticos como respaldo.",
-            projectsRes.reason,
-          );
-          setProjectsList(staticProjects);
-          setIsApiOffline(true);
-        }
-
-        if (aboutRes.status === "fulfilled") {
-          setAboutData(aboutRes.value);
-        } else {
-          console.warn(
-            "API About Error: Usando datos locales.",
-            aboutRes.reason,
-          );
-          setAboutData(null);
-        }
+        const projects = await getProjects(language);
+        setProjectsList(projects);
+        setIsApiOffline(false);
       } catch (error) {
-        console.error("Critical error in loadData:", error);
+        console.warn("API Projects Error: usando datos estáticos.", error);
         setProjectsList(staticProjects);
         setIsApiOffline(true);
       } finally {
@@ -127,7 +98,7 @@ export default function Home() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={"/logo.png"}
-              alt={aboutData?.name || "McDrac Logo"}
+              alt="McDrac"
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />
           </div>
@@ -151,7 +122,7 @@ export default function Home() {
               opacity: 0.95,
             }}
           >
-            {aboutData?.name || t.hero.subtitle}
+            {t.hero.eyebrow}
           </span>
 
           {/* H1: Rol / Título */}
@@ -167,51 +138,60 @@ export default function Home() {
               display: "inline-block",
             }}
           >
-            {aboutData?.title || t.hero.title}
+            {t.hero.title}
           </h1>
 
-          {/* Propuesta de valor o Bio corta */}
-          {aboutData?.bio && (
-            <p
-              style={{
-                color: "rgba(255, 255, 255, 0.95)",
-                fontWeight: "600",
-                fontSize: "clamp(1.1rem, 2vw, 1.35rem)",
-                maxWidth: "800px",
-                margin: "0 auto 1.5rem auto",
-                lineHeight: 1.5,
-              }}
-            >
-              {aboutData.bio}
-            </p>
-          )}
-
-          {/* Descripción larga o fallback */}
           <p
             style={{
               maxWidth: "750px",
               margin: "0 auto",
-              fontSize: "1.15rem",
-              color: "rgba(255,255,255,0.7)",
-              lineHeight: 1.8,
-              whiteSpace: "pre-line",
+              fontSize: "1.2rem",
+              color: "rgba(255,255,255,0.8)",
+              lineHeight: 1.7,
             }}
           >
-            {aboutData?.longBio ? (
-              aboutData.longBio
-            ) : (
-              <>
-                {t.hero.description}{" "}
-                <strong style={{ color: "var(--color-primary)" }}>
-                  Flutter
-                </strong>{" "}
-                &{" "}
-                <strong style={{ color: "var(--color-secondary)" }}>
-                  Next.js
-                </strong>
-                .
-              </>
-            )}
+            {t.hero.description}
+          </p>
+
+          <ul
+            style={{
+              listStyle: "none",
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              gap: "0.75rem 1.5rem",
+              marginTop: "1.75rem",
+            }}
+          >
+            {t.hero.trust.map((item) => (
+              <li
+                key={item}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.4rem",
+                  color: "rgba(255,255,255,0.85)",
+                  fontWeight: 600,
+                  fontSize: "0.95rem",
+                }}
+              >
+                <CheckCircle2
+                  size={18}
+                  style={{ color: "var(--color-primary)" }}
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <p
+            style={{
+              marginTop: "1.25rem",
+              color: "rgba(255,255,255,0.5)",
+              fontSize: "0.95rem",
+            }}
+          >
+            {t.hero.subtitle}
           </p>
         </motion.div>
 
@@ -228,7 +208,7 @@ export default function Home() {
           }}
         >
           <a
-            href="#projects"
+            href="/booking"
             style={{
               padding: "1rem 2rem",
               background: "var(--color-primary)",
@@ -238,27 +218,6 @@ export default function Home() {
               cursor: "pointer",
               fontWeight: "700",
               boxShadow: "0 10px 20px -5px var(--color-primary-glow)",
-              fontSize: "1rem",
-              transition: "transform 0.2s",
-            }}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.transform = "scale(1.05)")
-            }
-            onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-          >
-            {t.hero.ctaProject}
-          </a>
-          <a
-            href="/booking"
-            style={{
-              padding: "1rem 2rem",
-              background: "white",
-              color: "black",
-              borderRadius: "99px",
-              border: "none",
-              cursor: "pointer",
-              fontWeight: "700",
-              boxShadow: "0 10px 20px -5px rgba(255,255,255,0.2)",
               fontSize: "1rem",
               display: "flex",
               alignItems: "center",
@@ -271,6 +230,27 @@ export default function Home() {
             onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
           >
             <CalendarCheck size={18} /> {t.hero.ctaMeet}
+          </a>
+          <a
+            href="#cases"
+            style={{
+              padding: "1rem 2rem",
+              background: "white",
+              color: "black",
+              borderRadius: "99px",
+              border: "none",
+              cursor: "pointer",
+              fontWeight: "700",
+              boxShadow: "0 10px 20px -5px rgba(255,255,255,0.2)",
+              fontSize: "1rem",
+              transition: "transform 0.2s",
+            }}
+            onMouseEnter={(e) =>
+              (e.currentTarget.style.transform = "scale(1.05)")
+            }
+            onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+          >
+            {t.hero.ctaProject}
           </a>
           <a
             href="/blog"
@@ -298,8 +278,26 @@ export default function Home() {
         </motion.div>
       </section>
 
+      <div
+        style={{
+          maxWidth: "1200px",
+          margin: "0 auto",
+          padding: "0 1.5rem 4rem",
+        }}
+      >
+        {/* Casos reales (proyectos activos) */}
+        <CaseStudies />
+
+        {/* Services Section */}
+        <Services />
+
+        {/* Proceso de trabajo */}
+        <Process />
+
+      </div>
+
       {/* Marquee Section */}
-      <div style={{ margin: "4rem 0" }}>
+      <div style={{ margin: "6rem 0 0" }}>
         <TechMarquee />
       </div>
 
@@ -310,9 +308,6 @@ export default function Home() {
           padding: "0 1.5rem 4rem",
         }}
       >
-        {/* Services Section */}
-        <Services />
-
         {/* Projects Grid Section */}
         <section id="projects" style={{ paddingTop: "8rem" }}>
           <motion.div

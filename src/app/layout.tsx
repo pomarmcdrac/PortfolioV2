@@ -9,9 +9,27 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "Omar Morales - Full Stack Developer",
+  title: "McDrac | Software a la medida para tu negocio – Omar Morales",
   description:
-    "Portafolio de desarrollador Full Stack especializado en Flutter y Next.js",
+    "Desarrollo de apps móviles, sistemas web, cotizadores, tiendas en línea y automatizaciones para negocios en México. Agenda una llamada de diagnóstico sin costo.",
+  keywords: [
+    "desarrollo de software a la medida",
+    "desarrollador freelance México",
+    "apps móviles Flutter",
+    "sistemas web Next.js",
+    "cotizador en línea",
+    "tienda en línea",
+  ],
+  openGraph: {
+    title: "McDrac | Software a la medida para tu negocio",
+    description:
+      "Apps, sistemas web y automatizaciones que hacen crecer tu negocio. Agenda una llamada gratis.",
+    url: "https://www.mcdrac.com",
+    siteName: "McDrac",
+    locale: "es_MX",
+    type: "website",
+    images: ["/logo.png"],
+  },
   icons: {
     icon: "/logo.png",
   },

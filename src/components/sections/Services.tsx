@@ -7,7 +7,7 @@ import {
   Server,
   CheckCircle2,
   Cpu,
-  ShieldCheck,
+  ShoppingCart,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import Link from "next/link";
@@ -23,6 +23,12 @@ export default function Services() {
       features: t.solutions.saas.features || [],
     },
     {
+      title: t.solutions.web.title,
+      description: t.solutions.web.desc,
+      icon: <ShoppingCart size={28} />,
+      features: t.solutions.web.features || [],
+    },
+    {
       title: t.solutions.mobile.title,
       description: t.solutions.mobile.desc,
       icon: <Smartphone size={28} />,
@@ -34,16 +40,10 @@ export default function Services() {
       icon: <Cpu size={28} />,
       features: t.solutions.iot.features || [],
     },
-    {
-      title: t.solutions.fintech.title,
-      description: t.solutions.fintech.desc,
-      icon: <ShieldCheck size={28} />,
-      features: t.solutions.fintech.features || [],
-    },
   ];
 
   return (
-    <section className={styles.servicesContainer}>
+    <section id="services" className={styles.servicesContainer}>
       <h2
         style={{
           fontSize: "2.5rem",

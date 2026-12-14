@@ -6,7 +6,7 @@ import { ArrowUpRight, Lock, Target, Sparkles, Users } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import styles from "./CaseStudies.module.css";
 
-type CaseKey = "quoter" | "wedding" | "nutrichips" | "patrimonio";
+type CaseKey = "quoter" | "wedding" | "nutrichips";
 
 // Proyectos activos (desplegados en Vercel bajo *.mcdrac.com).
 // Solo se enlazan los productos propios; los sistemas de clientes son privados.
@@ -24,10 +24,6 @@ const CASES: { key: CaseKey; liveUrl?: string; stack: string[] }[] = [
   {
     key: "nutrichips",
     stack: ["Next.js", "PWA", "Tailwind"],
-  },
-  {
-    key: "patrimonio",
-    stack: ["Next.js", "API REST", "PWA"],
   },
 ];
 

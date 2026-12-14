@@ -77,13 +77,6 @@ export const translations = {
           problem: "Un negocio en crecimiento necesitaba controlar su operación sin estar frente a una computadora.",
           solution: "Panel administrativo a la medida, instalable en el celular como app (PWA), para operar el negocio desde cualquier lugar.",
         },
-        patrimonio: {
-          tag: "Cliente · Bienes raíces",
-          title: "Patrimonio Inteligente",
-          audience: "Asesor inmobiliario",
-          problem: "La estrategia de contenido y ventas vivía en notas y hojas sueltas.",
-          solution: "Dashboard privado que centraliza la planeación semanal de contenido y la estrategia comercial en un solo lugar.",
-        },
       },
     },
     process: {
@@ -305,13 +298,6 @@ export const translations = {
           audience: "Healthy snacks brand",
           problem: "A growing business needed to run its operation without being tied to a computer.",
           solution: "Custom admin panel, installable on the phone as an app (PWA), to run the business from anywhere.",
-        },
-        patrimonio: {
-          tag: "Client · Real estate",
-          title: "Patrimonio Inteligente",
-          audience: "Real estate advisor",
-          problem: "Content and sales strategy lived in scattered notes and spreadsheets.",
-          solution: "Private dashboard that centralizes weekly content planning and sales strategy in one place.",
         },
       },
     },

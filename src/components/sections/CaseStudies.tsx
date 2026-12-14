@@ -2,7 +2,17 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Lock, Target, Sparkles, Users } from "lucide-react";
+import {
+  ArrowUpRight,
+  Lock,
+  Target,
+  Sparkles,
+  Users,
+  Calculator,
+  Heart,
+  Truck,
+  type LucideIcon,
+} from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import styles from "./CaseStudies.module.css";
 
@@ -10,20 +20,32 @@ type CaseKey = "quoter" | "wedding" | "nutrichips";
 
 // Proyectos activos (desplegados en Vercel bajo *.mcdrac.com).
 // Solo se enlazan los productos propios; los sistemas de clientes son privados.
-const CASES: { key: CaseKey; liveUrl?: string; stack: string[] }[] = [
+const CASES: {
+  key: CaseKey;
+  liveUrl?: string;
+  stack: string[];
+  icon: LucideIcon;
+  accent: string;
+}[] = [
   {
     key: "quoter",
     liveUrl: "https://quoter.mcdrac.com",
     stack: ["Flutter Web", "Firebase", "PDF"],
+    icon: Calculator,
+    accent: "56, 189, 248",
   },
   {
     key: "wedding",
     liveUrl: "https://boda.mcdrac.com",
     stack: ["Next.js", "Supabase", "WhatsApp"],
+    icon: Heart,
+    accent: "244, 114, 182",
   },
   {
     key: "nutrichips",
     stack: ["Next.js", "Firebase", "WhatsApp API", "PWA"],
+    icon: Truck,
+    accent: "52, 211, 153",
   },
 ];
 
@@ -48,6 +70,7 @@ export default function CaseStudies() {
       <div className={styles.grid}>
         {CASES.map((item, index) => {
           const copy = c.items[item.key];
+          const Icon = item.icon;
           return (
             <motion.article
               key={item.key}
@@ -56,7 +79,13 @@ export default function CaseStudies() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.08 }}
+              style={{ ["--accent" as string]: item.accent }}
             >
+              <div className={styles.visual}>
+                <span className={styles.visualIcon}>
+                  <Icon size={30} />
+                </span>
+              </div>
               <div className={styles.cardTop}>
                 <span className={styles.tag}>{copy.tag}</span>
                 {item.liveUrl ? (

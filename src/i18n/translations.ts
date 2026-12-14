@@ -3,7 +3,19 @@ export const translations = {
     hero: {
       subtitle: "Omar Morales · McDrac",
       eyebrow: "Desarrollo de software para negocios",
-      title: "Software a la medida que hace crecer tu negocio",
+      title: "Software a la medida que hace crecer",
+      titleHighlight: "tu negocio",
+      available: "Disponible para nuevos proyectos",
+      mock: {
+        app: "Panel de tu negocio",
+        incoming: "Pedido nuevo por WhatsApp",
+        incomingDetail: "3 × camote natural 150 g",
+        created: "Nota de venta creada automáticamente",
+        sales: "Ventas del mes",
+        pending: "Por cobrar",
+        today: "Citas de hoy",
+        quote: "Cotización enviada en PDF",
+      },
       description:
         "Diseño y desarrollo apps, sistemas web y automatizaciones para negocios que quieren vender más y dejar de perder tiempo en tareas manuales. De la idea a producción, trabajando directo conmigo.",
       trust: [
@@ -126,6 +138,15 @@ export const translations = {
       home: "Inicio",
       projects: "Proyectos",
       contact: "Contacto",
+      cases: "Casos",
+      services: "Servicios",
+      process: "Proceso",
+      cta: "Agendar llamada",
+    },
+    ctaBand: {
+      title: "¿Listo para dejar atrás Excel, libretas y chats perdidos?",
+      desc: "En 30 minutos revisamos tu operación y te digo qué se puede automatizar. Sin costo y sin compromiso.",
+      cta: "Agenda tu llamada gratis",
     },
     blog: {
       title: "Blog Técnico",
@@ -225,7 +246,19 @@ export const translations = {
     hero: {
       subtitle: "Omar Morales · McDrac",
       eyebrow: "Software development for businesses",
-      title: "Custom software that grows your business",
+      title: "Custom software that grows",
+      titleHighlight: "your business",
+      available: "Available for new projects",
+      mock: {
+        app: "Your business dashboard",
+        incoming: "New WhatsApp order",
+        incomingDetail: "3 × sweet potato chips 150 g",
+        created: "Sales note created automatically",
+        sales: "Sales this month",
+        pending: "Receivables",
+        today: "Today's appointments",
+        quote: "Quote sent as PDF",
+      },
       description:
         "I design and build apps, web systems and automations for businesses that want to sell more and stop wasting time on manual work. From idea to production, working directly with me.",
       trust: [
@@ -348,6 +381,15 @@ export const translations = {
       home: "Home",
       projects: "Projects",
       contact: "Contact",
+      cases: "Cases",
+      services: "Services",
+      process: "Process",
+      cta: "Book a call",
+    },
+    ctaBand: {
+      title: "Ready to leave spreadsheets, notebooks and lost chats behind?",
+      desc: "In 30 minutes we review your operation and I'll tell you what can be automated. Free, no commitment.",
+      cta: "Book your free call",
     },
     blog: {
       title: "Technical Blog",

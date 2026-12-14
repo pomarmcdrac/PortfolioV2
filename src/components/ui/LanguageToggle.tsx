@@ -1,15 +1,20 @@
 "use client";
 
 import { Globe } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function LanguageToggle() {
   const { language, setLanguage } = useLanguage();
+  const pathname = usePathname();
 
   const toggle = () => {
     const newLang = language === "ES" ? "EN" : "ES";
     setLanguage(newLang);
   };
+
+  // En la home el idioma vive en la barra de navegación.
+  if (pathname === "/") return null;
 
   return (
     <button

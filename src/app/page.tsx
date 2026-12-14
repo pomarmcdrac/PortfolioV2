@@ -12,10 +12,13 @@ import { getProjects } from "@/lib/api";
 import ExperienceTimeline from "@/components/sections/ExperienceTimeline";
 import Services from "@/components/sections/Services";
 import ContactCTA from "@/components/sections/ContactCTA";
+import Hero from "@/components/sections/Hero";
+import Navbar from "@/components/layout/Navbar";
+import CtaBand from "@/components/sections/CtaBand";
 import CaseStudies from "@/components/sections/CaseStudies";
 import Process from "@/components/sections/Process";
 import { motion, AnimatePresence } from "framer-motion";
-import { Rocket, CalendarCheck, CheckCircle2 } from "lucide-react";
+import { Rocket } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useEffect } from "react";
 
@@ -59,224 +62,8 @@ export default function Home() {
 
   return (
     <main style={{ maxWidth: "100%", overflowX: "hidden" }}>
-      {/* Hero Section */}
-      <section
-        style={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          padding: "0 1.5rem",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          minHeight: "85vh",
-          gap: "2.5rem",
-          textAlign: "center",
-          paddingTop: "2rem",
-        }}
-      >
-        <motion.div
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, type: "spring" }}
-          style={{
-            marginBottom: "1.5rem",
-            display: "flex",
-            justifyContent: "center",
-          }}
-        >
-          <div
-            style={{
-              width: "120px",
-              height: "120px",
-              borderRadius: "4px",
-              overflow: "hidden",
-              boxShadow: "0 0 40px -10px var(--color-primary-glow)",
-              border: "2px solid rgba(56, 189, 248, 0.3)",
-            }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={"/logo.png"}
-              alt="McDrac"
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-            />
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-        >
-          {/* Eyebrow: Nombre */}
-          <span
-            style={{
-              color: "var(--color-secondary)",
-              fontWeight: "800",
-              fontSize: "1.25rem",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              display: "block",
-              marginBottom: "0.75rem",
-              opacity: 0.95,
-            }}
-          >
-            {t.hero.eyebrow}
-          </span>
-
-          {/* H1: Rol / Título */}
-          <h1
-            style={{
-              fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
-              lineHeight: 1.1,
-              marginBottom: "1.2rem",
-              background:
-                "linear-gradient(to right, #fff, var(--color-primary))",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              display: "inline-block",
-            }}
-          >
-            {t.hero.title}
-          </h1>
-
-          <p
-            style={{
-              maxWidth: "750px",
-              margin: "0 auto",
-              fontSize: "1.2rem",
-              color: "rgba(255,255,255,0.8)",
-              lineHeight: 1.7,
-            }}
-          >
-            {t.hero.description}
-          </p>
-
-          <ul
-            style={{
-              listStyle: "none",
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              gap: "0.75rem 1.5rem",
-              marginTop: "1.75rem",
-            }}
-          >
-            {t.hero.trust.map((item) => (
-              <li
-                key={item}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.4rem",
-                  color: "rgba(255,255,255,0.85)",
-                  fontWeight: 600,
-                  fontSize: "0.95rem",
-                }}
-              >
-                <CheckCircle2
-                  size={18}
-                  style={{ color: "var(--color-primary)" }}
-                />
-                {item}
-              </li>
-            ))}
-          </ul>
-
-          <p
-            style={{
-              marginTop: "1.25rem",
-              color: "rgba(255,255,255,0.5)",
-              fontSize: "0.95rem",
-            }}
-          >
-            {t.hero.subtitle}
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.4, duration: 0.5 }}
-          style={{
-            display: "flex",
-            gap: "1rem",
-            flexWrap: "wrap",
-            justifyContent: "center",
-            marginTop: "1rem",
-          }}
-        >
-          <a
-            href="/booking"
-            style={{
-              padding: "1rem 2rem",
-              background: "var(--color-primary)",
-              color: "black",
-              borderRadius: "99px",
-              border: "none",
-              cursor: "pointer",
-              fontWeight: "700",
-              boxShadow: "0 10px 20px -5px var(--color-primary-glow)",
-              fontSize: "1rem",
-              display: "flex",
-              alignItems: "center",
-              gap: "0.5rem",
-              transition: "transform 0.2s",
-            }}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.transform = "scale(1.05)")
-            }
-            onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-          >
-            <CalendarCheck size={18} /> {t.hero.ctaMeet}
-          </a>
-          <a
-            href="#cases"
-            style={{
-              padding: "1rem 2rem",
-              background: "white",
-              color: "black",
-              borderRadius: "99px",
-              border: "none",
-              cursor: "pointer",
-              fontWeight: "700",
-              boxShadow: "0 10px 20px -5px rgba(255,255,255,0.2)",
-              fontSize: "1rem",
-              transition: "transform 0.2s",
-            }}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.transform = "scale(1.05)")
-            }
-            onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-          >
-            {t.hero.ctaProject}
-          </a>
-          <a
-            href="/blog"
-            style={{
-              padding: "1rem 2rem",
-              background: "rgba(255,255,255,0.05)",
-              color: "white",
-              borderRadius: "99px",
-              border: "1px solid rgba(255,255,255,0.1)",
-              cursor: "pointer",
-              fontWeight: "600",
-              fontSize: "1rem",
-              backdropFilter: "blur(10px)",
-              transition: "background 0.2s",
-            }}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.background = "rgba(255,255,255,0.1)")
-            }
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.background = "rgba(255,255,255,0.05)")
-            }
-          >
-            {t.hero.ctaBlog}
-          </a>
-        </motion.div>
-      </section>
+      <Navbar />
+      <Hero />
 
       <div
         style={{
@@ -445,6 +232,9 @@ export default function Home() {
             </motion.div>
           </motion.div>
         </section>
+
+        {/* Banda de llamada a la acción */}
+        <CtaBand />
 
         {/* Experience Section */}
         <section style={{ marginTop: "8rem" }}>

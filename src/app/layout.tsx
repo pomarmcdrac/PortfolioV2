@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
+import { Nunito, Great_Vibes } from "next/font/google";
 import "./globals.css";
+
+const greatVibes = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-script",
+  display: "swap",
+});
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -48,7 +55,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={nunito.className}
+        className={`${nunito.className} ${greatVibes.variable}`}
         style={{
           display: "flex",
           flexDirection: "column",

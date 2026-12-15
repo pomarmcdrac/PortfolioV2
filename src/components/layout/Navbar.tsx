@@ -29,7 +29,7 @@ export default function Navbar() {
       <div className={styles.inner}>
         <a href="#top" className={styles.brand}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="" width={34} height={34} />
+          <img src="/dragon.png" alt="" width={36} height={36} />
           <span>McDrac</span>
         </a>
 

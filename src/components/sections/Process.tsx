@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { CalendarCheck } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Process() {
@@ -10,7 +8,7 @@ export default function Process() {
   const p = t.process;
 
   return (
-    <section id="process" style={{ paddingTop: "6rem" }}>
+    <section id="process" style={{ paddingTop: "8rem" }}>
       <div style={{ textAlign: "center", marginBottom: "3rem" }}>
         <span
           style={{
@@ -60,8 +58,7 @@ export default function Process() {
                 justifyContent: "center",
                 fontWeight: 800,
                 color: "#000",
-                background:
-                  "linear-gradient(135deg, var(--color-primary), var(--color-secondary))",
+                background: "var(--color-primary)",
                 marginBottom: "1rem",
               }}
             >
@@ -77,26 +74,6 @@ export default function Process() {
         ))}
       </ol>
 
-      <div
-        style={{ display: "flex", justifyContent: "center", marginTop: "3rem" }}
-      >
-        <Link
-          href="/booking"
-          style={{
-            padding: "1rem 2.2rem",
-            background: "white",
-            color: "black",
-            borderRadius: "99px",
-            fontWeight: 700,
-            display: "flex",
-            alignItems: "center",
-            gap: "0.5rem",
-            boxShadow: "0 10px 20px -5px rgba(255,255,255,0.2)",
-          }}
-        >
-          <CalendarCheck size={18} /> {p.cta}
-        </Link>
-      </div>
     </section>
   );
 }

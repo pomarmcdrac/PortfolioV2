@@ -23,8 +23,6 @@ export default function Hero() {
           {t.hero.available}
         </span>
 
-        <span className={styles.eyebrow}>{t.hero.eyebrow}</span>
-
         <h1 className={styles.title}>
           {t.hero.title}{" "}
           <span className={styles.highlight}>{t.hero.titleHighlight}</span>
@@ -49,8 +47,6 @@ export default function Hero() {
             </li>
           ))}
         </ul>
-
-        <p className={styles.signature}>{t.hero.subtitle}</p>
       </motion.div>
 
       <div className={styles.visual}>

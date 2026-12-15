@@ -38,8 +38,7 @@
 }
 
 .brand img {
-  border-radius: 6px;
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  display: block;
 }
 
 .links {
@@ -80,7 +79,6 @@
   color: #000;
   font-weight: 800;
   font-size: 0.9rem;
-  box-shadow: 0 8px 24px -8px var(--color-primary-glow);
 }
 
 .cta:hover {

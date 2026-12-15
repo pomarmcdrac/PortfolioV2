@@ -14,7 +14,7 @@
   position: absolute;
   border-radius: 50%;
   filter: blur(80px);
-  opacity: 0.4;
+  opacity: 0.18;
   animation: float 20s infinite ease-in-out;
 }
 

@@ -35,10 +35,11 @@ export const metadata: Metadata = {
     siteName: "McDrac",
     locale: "es_MX",
     type: "website",
-    images: ["/logo.png"],
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
   icons: {
     icon: "/logo.png",
+    apple: "/apple-icon.png",
   },
 };
 

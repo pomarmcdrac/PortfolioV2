@@ -2,7 +2,7 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 7.5rem 1.5rem 3rem;
-  min-height: 92vh;
+  min-height: 88vh;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   align-items: center;
@@ -21,9 +21,9 @@
   gap: 0.55rem;
   padding: 0.4rem 0.9rem;
   border-radius: 99px;
-  background: rgba(52, 211, 153, 0.1);
-  border: 1px solid rgba(52, 211, 153, 0.35);
-  color: #6ee7b7;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.75);
   font-size: 0.85rem;
   font-weight: 700;
   margin-bottom: 1.5rem;
@@ -64,26 +64,15 @@
 }
 
 .title {
-  font-size: clamp(2.5rem, 5.2vw, 4.4rem);
-  line-height: 1.05;
-  font-weight: 900;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.08;
+  font-weight: 800;
   letter-spacing: -0.02em;
   margin-bottom: 1.4rem;
 }
 
 .highlight {
-  background: linear-gradient(
-    90deg,
-    var(--color-primary),
-    var(--color-secondary),
-    #a78bfa,
-    var(--color-primary)
-  );
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shimmer 8s linear infinite;
+  color: var(--color-primary);
 }
 
 @keyframes shimmer {
@@ -122,15 +111,13 @@
 }
 
 .primary {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  background: var(--color-primary);
   color: #000;
-  box-shadow: 0 14px 34px -10px var(--color-primary-glow);
 }
 
 .primary:hover {
   color: #000;
-  transform: translateY(-2px);
-  box-shadow: 0 20px 40px -10px var(--color-primary-glow);
+  transform: translateY(-1px);
 }
 
 .secondary {

@@ -60,7 +60,8 @@ export const translations = {
     },
     cases: {
       eyebrow: "Proyectos activos",
-      title: "Casos reales, funcionando hoy",
+      title: "Productos reales, funcionando hoy",
+      industries: ["Talleres", "Distribuidoras", "Consultorios", "Tiendas en línea", "Restaurantes", "Bodas y eventos", "Fabricantes", "Servicios profesionales"],
       subtitle: "Productos propios y sistemas para clientes que están en producción ahora mismo.",
       problemLabel: "El reto",
       solutionLabel: "La solución",
@@ -74,6 +75,7 @@ export const translations = {
           audience: "Talleres, tiendas y negocios que venden productos personalizados",
           problem: "Cotizar a mano en Excel o por WhatsApp toma tiempo y genera errores de precio.",
           solution: "Plataforma multi-negocio que calcula precios al instante, organiza clientes e inventario y genera PDFs profesionales con tu marca.",
+          mock: { doc: "Cotización", item1: "Bolso de piel con grabado", item2: "Correa personalizada", total: "Total", send: "Enviar PDF" },
         },
         wedding: {
           tag: "Producto · Eventos",
@@ -81,6 +83,7 @@ export const translations = {
           audience: "Parejas y organizadores de eventos",
           problem: "Confirmar a cada invitado por llamada o mensaje es lento y desordenado.",
           solution: "Una invitación personal por invitado que se envía por WhatsApp, confirma asistencia en un toque y muestra la lista en tiempo real.",
+          mock: { save: "Nos casamos", guest: "Familia Hernández · 4 lugares", rsvp: "Confirmar asistencia", units: ["días", "horas", "min"] },
         },
         nutrichips: {
           tag: "Cliente · Alimentos",
@@ -88,6 +91,7 @@ export const translations = {
           audience: "Fabricante y distribuidor de snacks saludables",
           problem: "Pedidos por WhatsApp, notas a mano, cobranza, inventario y rutas de reparto se llevaban por separado.",
           solution: "App a la medida (PWA) que convierte pedidos de WhatsApp en notas automáticamente, imprime tickets por Bluetooth y controla cuentas por cobrar, inventario, materia prima, merma y rutas.",
+          mock: { chat: "Cliente · WhatsApp", lines: ["3 camote natural 150g", "2 betabel 150g"], ticket: "Nota de venta", auto: "Creada automáticamente", printed: "Ticket impreso" },
         },
       },
     },
@@ -303,7 +307,8 @@ export const translations = {
     },
     cases: {
       eyebrow: "Active projects",
-      title: "Real cases, running today",
+      title: "Real products, running today",
+      industries: ["Workshops", "Distributors", "Clinics", "Online stores", "Restaurants", "Weddings & events", "Manufacturers", "Professional services"],
       subtitle: "Own products and client systems that are live in production right now.",
       problemLabel: "The challenge",
       solutionLabel: "The solution",
@@ -317,6 +322,7 @@ export const translations = {
           audience: "Workshops, shops and businesses that sell custom products",
           problem: "Quoting by hand in spreadsheets or chat takes time and leads to pricing mistakes.",
           solution: "Multi-business platform that prices instantly, organizes clients and inventory, and generates branded professional PDFs.",
+          mock: { doc: "Quote", item1: "Engraved leather bag", item2: "Custom strap", total: "Total", send: "Send PDF" },
         },
         wedding: {
           tag: "Product · Events",
@@ -324,6 +330,7 @@ export const translations = {
           audience: "Couples and event planners",
           problem: "Confirming every guest by phone or message is slow and messy.",
           solution: "A personal invitation per guest, sent via WhatsApp, with one-tap RSVP and a live guest list.",
+          mock: { save: "We're getting married", guest: "Hernández family · 4 seats", rsvp: "RSVP", units: ["days", "hours", "min"] },
         },
         nutrichips: {
           tag: "Client · Food",
@@ -331,6 +338,7 @@ export const translations = {
           audience: "Healthy snacks maker and distributor",
           problem: "WhatsApp orders, handwritten notes, collections, inventory and delivery routes were all tracked separately.",
           solution: "Custom app (PWA) that turns WhatsApp orders into sales notes automatically, prints Bluetooth tickets, and tracks receivables, inventory, raw materials, waste and routes.",
+          mock: { chat: "Customer · WhatsApp", lines: ["3 sweet potato 150g", "2 beet 150g"], ticket: "Sales note", auto: "Created automatically", printed: "Ticket printed" },
         },
       },
     },

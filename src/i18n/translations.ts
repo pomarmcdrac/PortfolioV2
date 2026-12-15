@@ -6,6 +6,7 @@ export const translations = {
       title: "Software a la medida que hace crecer",
       titleHighlight: "tu negocio",
       available: "Disponible para nuevos proyectos",
+      liveBadge: "En producción",
       mock: {
         app: "Panel de tu negocio",
         incoming: "Pedido nuevo por WhatsApp",
@@ -55,7 +56,7 @@ export const translations = {
     services: {
       title: "Mis Servicios",
       subtitle:
-        "Soluciones integrales respaldadas por años de experiencia en Fintech y E-commerce.",
+        "Soluciones a la medida para negocios que quieren crecer.",
       cta: "Cuéntame tu idea",
     },
     cases: {
@@ -253,6 +254,7 @@ export const translations = {
       title: "Custom software that grows",
       titleHighlight: "your business",
       available: "Available for new projects",
+      liveBadge: "Live in production",
       mock: {
         app: "Your business dashboard",
         incoming: "New WhatsApp order",
@@ -302,7 +304,7 @@ export const translations = {
     services: {
       title: "My Services",
       subtitle:
-        "Comprehensive solutions backed by years of experience in Fintech and E-commerce.",
+        "Custom solutions for businesses that want to grow.",
       cta: "Tell me your idea",
     },
     cases: {

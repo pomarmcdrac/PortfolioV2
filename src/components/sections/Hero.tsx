@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { CalendarCheck, CheckCircle2, ArrowDown } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import HeroMockup from "./HeroMockup";
+import HeroShowcase from "./HeroShowcase";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
@@ -54,7 +54,7 @@ export default function Hero() {
       </motion.div>
 
       <div className={styles.visual}>
-        <HeroMockup />
+        <HeroShowcase />
       </div>
     </section>
   );

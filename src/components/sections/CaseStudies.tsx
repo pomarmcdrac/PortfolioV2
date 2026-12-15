@@ -45,7 +45,7 @@ const CASES: {
   },
 ];
 
-function QuoterMock() {
+export function QuoterMock() {
   const { t } = useLanguage();
   const m = t.cases.items.quoter.mock;
   return (
@@ -83,7 +83,7 @@ function QuoterMock() {
   );
 }
 
-function WeddingMock() {
+export function WeddingMock() {
   const { t } = useLanguage();
   const m = t.cases.items.wedding.mock;
   return (
@@ -108,7 +108,7 @@ function WeddingMock() {
   );
 }
 
-function NutriMock() {
+export function NutriMock() {
   const { t } = useLanguage();
   const m = t.cases.items.nutrichips.mock;
   return (

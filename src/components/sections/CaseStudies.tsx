@@ -154,7 +154,6 @@ const MOCKS: Record<CaseKey, () => React.JSX.Element> = {
 export default function CaseStudies() {
   const { t } = useLanguage();
   const c = t.cases;
-  const industries = [...c.industries, ...c.industries];
 
   return (
     <section id="cases" className={styles.container}>
@@ -169,14 +168,6 @@ export default function CaseStudies() {
         <h2 className={styles.heading}>{c.title}</h2>
         <p className={styles.subtitle}>{c.subtitle}</p>
       </motion.div>
-
-      <div className={styles.marquee} aria-hidden="true">
-        <div className={styles.track}>
-          {industries.map((name, i) => (
-            <span key={i}>{name}</span>
-          ))}
-        </div>
-      </div>
 
       <div className={styles.list}>
         {CASES.map((item, index) => {

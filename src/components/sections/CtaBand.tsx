@@ -15,13 +15,11 @@ export default function CtaBand() {
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
       style={{
-        marginTop: "7rem",
+        marginTop: "8rem",
         borderRadius: "28px",
         padding: "clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem)",
-        background:
-          "radial-gradient(circle at 15% 20%, rgba(0,224,255,0.35), transparent 45%), radial-gradient(circle at 85% 80%, rgba(56,189,248,0.4), transparent 50%), linear-gradient(135deg, #0b2a4a, #071a33)",
-        border: "1px solid rgba(56,189,248,0.35)",
-        boxShadow: "0 40px 100px -40px rgba(56,189,248,0.5)",
+        background: "rgba(56,189,248,0.06)",
+        border: "1px solid rgba(56,189,248,0.2)",
         textAlign: "center",
         overflow: "hidden",
       }}
@@ -58,7 +56,6 @@ export default function CtaBand() {
           color: "#000",
           fontWeight: 800,
           fontSize: "1.05rem",
-          boxShadow: "0 16px 40px -12px rgba(255,255,255,0.45)",
         }}
       >
         {t.ctaBand.cta} <ArrowRight size={18} />

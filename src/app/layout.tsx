@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import { Nunito, Great_Vibes } from "next/font/google";
 import "./globals.css";
 import JsonLd from "@/components/seo/JsonLd";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import {
+  CITY,
   OWNER_NAME,
+  PHONE,
+  PRICE_FROM,
+  REGION,
   SERVICES,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -32,7 +37,7 @@ export const metadata: Metadata = {
     template: "%s | McDrac",
   },
   description:
-    "Desarrollo de apps móviles, sistemas web, cotizadores, tiendas en línea y automatizaciones para negocios en México. Agenda una llamada de diagnóstico sin costo.",
+    "Desarrollo de apps móviles, sistemas web, cotizadores, tiendas en línea y automatizaciones para negocios en Guadalajara y todo México, desde $500 MXN. Agenda una llamada de diagnóstico sin costo.",
   keywords: [
     "desarrollo de software a la medida",
     "desarrollador freelance México",
@@ -41,6 +46,9 @@ export const metadata: Metadata = {
     "cotizador en línea",
     "tienda en línea",
     "desarrollo de apps en México",
+    "desarrollador de software Guadalajara",
+    "desarrollo de apps Guadalajara",
+    "páginas web Guadalajara",
     "sistema para negocio",
     "automatización de negocios",
   ],
@@ -93,13 +101,29 @@ const organizationLd = {
       image: `${SITE_URL}/og.png`,
       description: SITE_DESCRIPTION,
       founder: { "@id": `${SITE_URL}/#omar` },
+      telephone: PHONE,
+      priceRange: `Desde ${PRICE_FROM}`,
+      currenciesAccepted: "MXN",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: CITY,
+        addressRegion: REGION,
+        addressCountry: "MX",
+      },
       areaServed: [
+        { "@type": "City", name: CITY },
         { "@type": "Country", name: "México" },
         { "@type": "Place", name: "Latinoamérica" },
       ],
       availableLanguage: ["es", "en"],
       knowsAbout: TECH,
       sameAs: SOCIAL_LINKS,
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: PHONE,
+        contactType: "sales",
+        availableLanguage: ["es", "en"],
+      },
       potentialAction: {
         "@type": "ReserveAction",
         name: "Agendar llamada de diagnóstico sin costo",
@@ -164,6 +188,7 @@ export default function RootLayout({
             {children}
           </div>
           <Footer />
+          <WhatsAppButton />
         </LanguageProvider>
       </body>
     </html>

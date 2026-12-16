@@ -366,10 +366,10 @@ export const translations = {
       eyebrow: "FAQ",
       title: "Questions I often get",
       items: [
-        { q: "How much does a custom app or system cost?", a: "It depends on the scope. After a free 30-minute discovery call, I send a written proposal with clear scope, timeline and price before any code is written." },
+        { q: "How much does a custom app or system cost?", a: "Projects start at $500 MXN and the final price depends on the scope. After a free 30-minute discovery call, I send a written proposal with clear scope, timeline and price before any code is written." },
         { q: "How long does a project take?", a: "It depends on what you need. The proposal includes a schedule, and during development you see working progress every week to give feedback." },
         { q: "What kind of businesses do you work with?", a: "Small and mid-sized businesses: workshops, distributors, clinics, online stores, restaurants, weddings and events, manufacturers and professional services." },
-        { q: "Do you work remotely?", a: "Yes. I work with businesses across Mexico and Latin America over video calls; meetings are booked online at mcdrac.com/booking." },
+        { q: "Where are you based, and do you work remotely?", a: "I'm based in Guadalajara, Jalisco. I work with Guadalajara businesses in person or over video calls, and with the rest of Mexico and Latin America remotely. Message me on WhatsApp at +52 33 4769 1527 or book a call at mcdrac.com/booking." },
         { q: "Can you connect my system to WhatsApp and online payments?", a: "Yes. For example, the NutriChips system turns WhatsApp orders into sales notes automatically, and stores and apps can take payments with Stripe or PayPal." },
         { q: "What happens after launch?", a: "We go live together, I train your team and stay available for support and improvements." },
       ],

@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import { Nunito, Great_Vibes } from "next/font/google";
 import "./globals.css";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  OWNER_NAME,
+  SERVICES,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_LINKS,
+  TECH,
+} from "@/lib/site";
 
 const greatVibes = Great_Vibes({
   subsets: ["latin"],
@@ -16,7 +26,11 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "McDrac | Software a la medida para tu negocio – Omar Morales",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "McDrac | Software a la medida para tu negocio – Omar Morales",
+    template: "%s | McDrac",
+  },
   description:
     "Desarrollo de apps móviles, sistemas web, cotizadores, tiendas en línea y automatizaciones para negocios en México. Agenda una llamada de diagnóstico sin costo.",
   keywords: [
@@ -26,7 +40,17 @@ export const metadata: Metadata = {
     "sistemas web Next.js",
     "cotizador en línea",
     "tienda en línea",
+    "desarrollo de apps en México",
+    "sistema para negocio",
+    "automatización de negocios",
   ],
+  authors: [{ name: OWNER_NAME, url: SITE_URL }],
+  creator: OWNER_NAME,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   openGraph: {
     title: "McDrac | Software a la medida para tu negocio",
     description:
@@ -36,6 +60,13 @@ export const metadata: Metadata = {
     locale: "es_MX",
     type: "website",
     images: [{ url: "/og.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "McDrac | Software a la medida para tu negocio",
+    description:
+      "Apps, sistemas web y automatizaciones que hacen crecer tu negocio. Agenda una llamada gratis.",
+    images: ["/og.png"],
   },
   icons: {
     icon: "/logo.png",
@@ -47,6 +78,67 @@ import Footer from "@/components/layout/Footer";
 import AmbientBackground from "@/components/ui/AmbientBackground";
 import LanguageToggle from "@/components/ui/LanguageToggle";
 import { LanguageProvider } from "@/context/LanguageContext";
+
+// Quién es McDrac, qué ofrece y quién lo dirige, en formato schema.org.
+const organizationLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#business`,
+      name: SITE_NAME,
+      alternateName: "Mcdrac",
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.png`,
+      image: `${SITE_URL}/og.png`,
+      description: SITE_DESCRIPTION,
+      founder: { "@id": `${SITE_URL}/#omar` },
+      areaServed: [
+        { "@type": "Country", name: "México" },
+        { "@type": "Place", name: "Latinoamérica" },
+      ],
+      availableLanguage: ["es", "en"],
+      knowsAbout: TECH,
+      sameAs: SOCIAL_LINKS,
+      potentialAction: {
+        "@type": "ReserveAction",
+        name: "Agendar llamada de diagnóstico sin costo",
+        target: `${SITE_URL}/booking`,
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Servicios de desarrollo de software",
+        itemListElement: SERVICES.map((s) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: s.name,
+            description: s.description,
+            provider: { "@id": `${SITE_URL}/#business` },
+          },
+        })),
+      },
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#omar`,
+      name: OWNER_NAME,
+      jobTitle: "Desarrollador de software full stack",
+      url: SITE_URL,
+      worksFor: { "@id": `${SITE_URL}/#business` },
+      knowsAbout: TECH,
+      sameAs: SOCIAL_LINKS,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      inLanguage: "es-MX",
+      publisher: { "@id": `${SITE_URL}/#business` },
+    },
+  ],
+};
 
 export default function RootLayout({
   children,
@@ -64,6 +156,7 @@ export default function RootLayout({
           position: "relative",
         }}
       >
+        <JsonLd data={organizationLd} />
         <LanguageProvider>
           <AmbientBackground />
           <LanguageToggle />

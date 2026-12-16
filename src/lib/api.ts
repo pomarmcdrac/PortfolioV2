@@ -560,6 +560,8 @@ function mapBackendPostToFrontend(post: any, lang?: string) {
  */
 export async function getBlogs(lang?: string): Promise<any[]> {
   const baseUrl = getBaseUrl();
+  // En el servidor (build, sitemap, SSR) sin API configurada no hay posts.
+  if (typeof window === "undefined" && !baseUrl) return [];
   try {
     let url = `${baseUrl}/blogs`;
     if (lang) {
@@ -569,6 +571,7 @@ export async function getBlogs(lang?: string): Promise<any[]> {
     const response = await fetch(url, {
       next: { revalidate: 3600 },
       headers: { ...getAuthHeader() },
+      signal: AbortSignal.timeout(10000),
     });
 
     if (!response.ok) {
@@ -590,6 +593,8 @@ export async function getBlogs(lang?: string): Promise<any[]> {
  */
 export async function getBlogBySlug(slug: string, lang?: string): Promise<any | null> {
   const baseUrl = getBaseUrl();
+  // En el servidor (build, sitemap, SSR) sin API configurada no hay posts.
+  if (typeof window === "undefined" && !baseUrl) return null;
   try {
     let url = `${baseUrl}/blogs/${slug}`;
     if (lang) {
@@ -598,6 +603,7 @@ export async function getBlogBySlug(slug: string, lang?: string): Promise<any | 
     const response = await fetch(url, {
       next: { revalidate: 3600 },
       headers: { ...getAuthHeader() },
+      signal: AbortSignal.timeout(10000),
     });
 
     if (!response.ok) return null;

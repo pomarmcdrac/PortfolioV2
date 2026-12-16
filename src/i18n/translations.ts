@@ -1,3 +1,5 @@
+import { FAQ_ES } from "@/lib/site";
+
 export const translations = {
   ES: {
     hero: {
@@ -152,6 +154,11 @@ export const translations = {
       title: "¿Listo para dejar atrás Excel, libretas y chats perdidos?",
       desc: "En 30 minutos revisamos tu operación y te digo qué se puede automatizar. Sin costo y sin compromiso.",
       cta: "Agenda tu llamada gratis",
+    },
+    faq: {
+      eyebrow: "Preguntas frecuentes",
+      title: "Lo que suelen preguntarme",
+      items: FAQ_ES,
     },
     blog: {
       title: "Blog Técnico",
@@ -354,6 +361,18 @@ export const translations = {
         { title: "Launch & support", desc: "We go live, I train your team and stay available for improvements." },
       ],
       cta: "Book my call",
+    },
+    faq: {
+      eyebrow: "FAQ",
+      title: "Questions I often get",
+      items: [
+        { q: "How much does a custom app or system cost?", a: "It depends on the scope. After a free 30-minute discovery call, I send a written proposal with clear scope, timeline and price before any code is written." },
+        { q: "How long does a project take?", a: "It depends on what you need. The proposal includes a schedule, and during development you see working progress every week to give feedback." },
+        { q: "What kind of businesses do you work with?", a: "Small and mid-sized businesses: workshops, distributors, clinics, online stores, restaurants, weddings and events, manufacturers and professional services." },
+        { q: "Do you work remotely?", a: "Yes. I work with businesses across Mexico and Latin America over video calls; meetings are booked online at mcdrac.com/booking." },
+        { q: "Can you connect my system to WhatsApp and online payments?", a: "Yes. For example, the NutriChips system turns WhatsApp orders into sales notes automatically, and stores and apps can take payments with Stripe or PayPal." },
+        { q: "What happens after launch?", a: "We go live together, I train your team and stay available for support and improvements." },
+      ],
     },
     sections: {
       projectsTitle: "More projects",

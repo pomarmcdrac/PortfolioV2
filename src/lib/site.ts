@@ -5,9 +5,14 @@
 export const SITE_URL = "https://www.mcdrac.com";
 export const SITE_NAME = "McDrac";
 export const OWNER_NAME = "Omar Morales";
+export const CITY = "Guadalajara";
+export const REGION = "Jalisco";
+export const PHONE = "+52 33 4769 1527";
+export const WHATSAPP_URL = "https://wa.me/523347691527";
+export const PRICE_FROM = "$500 MXN";
 
 export const SITE_DESCRIPTION =
-  "McDrac es el estudio de desarrollo de software de Omar Morales: apps móviles, sistemas web, cotizadores, tiendas en línea y automatizaciones a la medida para negocios en México y Latinoamérica.";
+  "McDrac es el estudio de desarrollo de software de Omar Morales en Guadalajara, Jalisco: apps móviles, sistemas web, cotizadores, tiendas en línea y automatizaciones a la medida para negocios en Guadalajara, todo México y Latinoamérica. Precios desde $500 MXN.";
 
 export const SOCIAL_LINKS = [
   "https://github.com/pomarmcdrac",
@@ -72,7 +77,7 @@ export const TECH = [
 export const FAQ_ES = [
   {
     q: "¿Cuánto cuesta desarrollar una app o un sistema a la medida?",
-    a: "Depende del alcance. Después de una llamada de diagnóstico de 30 minutos sin costo, envío por escrito una propuesta con alcance, tiempos y precio claros antes de escribir una línea de código.",
+    a: "Los proyectos empiezan desde $500 MXN y el precio final depende del alcance. Después de una llamada de diagnóstico de 30 minutos sin costo, envío por escrito una propuesta con alcance, tiempos y precio claros antes de escribir una línea de código.",
   },
   {
     q: "¿Cuánto tiempo tarda un proyecto?",
@@ -83,8 +88,8 @@ export const FAQ_ES = [
     a: "Pequeñas y medianas empresas: talleres, distribuidoras, consultorios, tiendas en línea, restaurantes, bodas y eventos, fabricantes y servicios profesionales.",
   },
   {
-    q: "¿Trabajas a distancia?",
-    a: "Sí. Trabajo con negocios de todo México y Latinoamérica por videollamada; las reuniones se agendan en línea desde mcdrac.com/booking.",
+    q: "¿Dónde estás y trabajas a distancia?",
+    a: "Estoy en Guadalajara, Jalisco. Trabajo con negocios de Guadalajara en persona o por videollamada, y con todo México y Latinoamérica a distancia. Puedes escribirme por WhatsApp al 33 4769 1527 o agendar una llamada en mcdrac.com/booking.",
   },
   {
     q: "¿Puedes conectar mi sistema con WhatsApp y pagos en línea?",

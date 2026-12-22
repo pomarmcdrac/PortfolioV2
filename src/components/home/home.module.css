@@ -19,19 +19,20 @@
 .page h2,
 .page h3 {
   margin: 0;
-  font-stretch: 125%;
+  font-family: var(--font-display);
   text-wrap: balance;
 }
 
 .page h1,
 .page h2 {
-  font-weight: 850;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  word-spacing: 0.06em;
 }
 
 .page h2 {
-  font-size: clamp(26px, 3vw, 42px);
+  font-size: clamp(28px, 3.1vw, 44px);
 }
 
 .page p {
@@ -160,7 +161,7 @@
   min-height: 44px;
   font-size: 19px;
   font-weight: 800;
-  font-stretch: 125%;
+  font-family: var(--font-display);
 }
 
 .navLinks {
@@ -217,8 +218,8 @@
 }
 
 .heroCopy h1 {
-  font-size: clamp(30px, 3.6vw, 50px);
-  line-height: 1.02;
+  font-size: clamp(33px, 3.9vw, 54px);
+  line-height: 1.08;
 }
 
 .heroCopy p {
@@ -315,7 +316,7 @@
 .group h3 {
   font-size: 16px;
   font-weight: 700;
-  font-stretch: 100%;
+  font-family: inherit;
   letter-spacing: 0;
 }
 
@@ -413,7 +414,7 @@
 .sheetHead strong {
   font-size: 20px;
   font-weight: 800;
-  font-stretch: 125%;
+  font-family: var(--font-display);
 }
 
 .sheetHead span {
@@ -434,8 +435,8 @@
 .total strong {
   font-size: clamp(28px, 2.7vw, 38px);
   line-height: 1;
-  font-weight: 850;
-  font-stretch: 125%;
+  font-weight: 800;
+  font-family: var(--font-display);
   letter-spacing: -0.02em;
 }
 
@@ -584,7 +585,7 @@
 
 .ticket strong {
   font-weight: 800;
-  font-stretch: 125%;
+  font-family: var(--font-display);
 }
 
 .ticketTotal {
@@ -678,8 +679,8 @@
 .process li > span {
   font-size: 48px;
   line-height: 1;
-  font-weight: 850;
-  font-stretch: 125%;
+  font-weight: 800;
+  font-family: var(--font-display);
   color: #8fd6ff;
 }
 
@@ -793,7 +794,7 @@
   font-size: 17px;
   line-height: 1.35;
   font-weight: 750;
-  font-stretch: 100%;
+  font-family: inherit;
   letter-spacing: 0;
 }
 
@@ -864,7 +865,7 @@
 .form h3 {
   font-size: 22px;
   line-height: 1.15;
-  font-weight: 850;
+  font-weight: 800;
   letter-spacing: -0.015em;
 }
 

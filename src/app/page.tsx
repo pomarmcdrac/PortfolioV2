@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Red_Hat_Display } from "next/font/google";
 import Hero from "@/components/home/Hero";
 import QuoterDemo from "@/components/home/QuoterDemo";
 import MoreProjects from "@/components/home/MoreProjects";
@@ -9,10 +9,12 @@ import styles from "@/components/home/home.module.css";
 import JsonLd from "@/components/seo/JsonLd";
 import { FAQ_ES, PRODUCTS, SITE_URL } from "@/lib/site";
 
-// Eje de anchura para los títulos expandidos, como las letras del logo.
-const archivo = Archivo({
+const archivo = Archivo({ subsets: ["latin"], display: "swap" });
+
+// Titulares de la home (ver --font-display en home.module.css).
+const redHatDisplay = Red_Hat_Display({
   subsets: ["latin"],
-  axes: ["wdth"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -49,7 +51,7 @@ const homeLd = {
 
 export default function Home() {
   return (
-    <main className={`${archivo.className} ${styles.page}`}>
+    <main className={`${archivo.className} ${redHatDisplay.variable} ${styles.page}`}>
       <JsonLd data={homeLd} />
       <Hero />
       <QuoterDemo />

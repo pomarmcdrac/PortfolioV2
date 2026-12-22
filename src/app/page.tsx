@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/layout/Navbar";
-import Hero from "@/components/sections/Hero";
-import CaseStudies from "@/components/sections/CaseStudies";
-import Services from "@/components/sections/Services";
-import Process from "@/components/sections/Process";
-import CtaBand from "@/components/sections/CtaBand";
-import ContactCTA from "@/components/sections/ContactCTA";
-import Faq from "@/components/sections/Faq";
+import { Archivo } from "next/font/google";
+import Hero from "@/components/home/Hero";
+import QuoterDemo from "@/components/home/QuoterDemo";
+import MoreProjects from "@/components/home/MoreProjects";
+import { Services, Process, PriceAndAbout, Faq } from "@/components/home/Offer";
+import Contact from "@/components/home/Contact";
+import styles from "@/components/home/home.module.css";
 import JsonLd from "@/components/seo/JsonLd";
 import { FAQ_ES, PRODUCTS, SITE_URL } from "@/lib/site";
+
+// Eje de anchura para los títulos expandidos, como las letras del logo.
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -43,38 +49,16 @@ const homeLd = {
 
 export default function Home() {
   return (
-    <main style={{ maxWidth: "100%", overflowX: "hidden" }}>
+    <main className={`${archivo.className} ${styles.page}`}>
       <JsonLd data={homeLd} />
-      <Navbar />
       <Hero />
-
-      <div
-        style={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          padding: "0 1.5rem 4rem",
-        }}
-      >
-        {/* Productos en producción */}
-        <CaseStudies />
-
-        {/* Servicios */}
-        <Services />
-
-        {/* Proceso de trabajo */}
-        <Process />
-
-        {/* Banda de llamada a la acción */}
-        <CtaBand />
-
-        {/* Preguntas frecuentes */}
-        <Faq />
-
-        {/* Contacto */}
-        <div id="contact" style={{ marginTop: "2rem" }}>
-          <ContactCTA />
-        </div>
-      </div>
+      <QuoterDemo />
+      <MoreProjects />
+      <Services />
+      <Process />
+      <PriceAndAbout />
+      <Faq />
+      <Contact />
     </main>
   );
 }

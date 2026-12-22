@@ -2,12 +2,17 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const { language } = useLanguage();
   const isEs = language === "ES";
+  const pathname = usePathname();
+
+  // La home trae su propio pie dentro de la sección de contacto.
+  if (pathname === "/") return null;
 
   return (
     <footer

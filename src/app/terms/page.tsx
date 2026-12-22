@@ -71,8 +71,8 @@ export default function TermsOfServicePage() {
 
       <p style={{ color: "rgba(255, 255, 255, 0.6)", fontSize: "0.95rem", marginBottom: "2rem" }}>
         {isEs
-          ? "Última actualización: Julio 2026"
-          : "Last updated: July 2026"}
+          ? "Última actualización: Diciembre 2026"
+          : "Last updated: December 2026"}
       </p>
 
       <div
@@ -100,7 +100,7 @@ export default function TermsOfServicePage() {
                 1. Objeto del Sitio Web
               </h2>
               <p>
-                Este sitio web es un portafolio profesional y blog tecnológico desarrollado por <strong>Omar Alejandro Morales Mendoza</strong>. Su propósito es presentar proyectos de ingeniería de software, publicar artículos informativos y ofrecer una herramienta integrada para el agendamiento de reuniones profesionales.
+                Este sitio web es un portafolio profesional desarrollado por <strong>Omar Alejandro Morales Mendoza</strong>. Su propósito es presentar proyectos de ingeniería de software y ofrecer una herramienta integrada para el agendamiento de reuniones profesionales.
               </p>
             </section>
 
@@ -121,9 +121,6 @@ export default function TermsOfServicePage() {
                 <li>
                   <strong>Reservas de Citas:</strong> El usuario se compromete a proporcionar información verídica y de contacto válida al agendar citas en el calendario. Queda estrictamente prohibido realizar reservas falsas, abusivas o malintencionadas.
                 </li>
-                <li>
-                  <strong>Participación en el Blog:</strong> El usuario es el único responsable de los comentarios que publique. No se tolerará spam, lenguaje ofensivo, discriminatorio o que infrinja los derechos de autor de terceros. El propietario se reserva el derecho de eliminar comentarios inapropiados de forma inmediata.
-                </li>
               </ul>
             </section>
 
@@ -132,7 +129,7 @@ export default function TermsOfServicePage() {
                 4. Exclusión de Garantías y Limitación de Responsabilidad
               </h2>
               <p style={{ marginBottom: "0.5rem" }}>
-                Este sitio web y sus herramientas de reserva y blog se proporcionan "tal cual" (as is), sin garantías de disponibilidad constante o ausencia total de fallos de red ajenos a nuestro control:
+                Este sitio web y sus herramientas de reserva se proporcionan "tal cual" (as is), sin garantías de disponibilidad constante o ausencia total de fallos de red ajenos a nuestro control:
               </p>
               <ul style={{ paddingLeft: "1.5rem", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                 <li>El propietario no se hace responsable de daños o perjuicios directos o indirectos ocasionados por la caída temporal de los servidores de Supabase, Google Calendar, o el hosting Vercel.</li>
@@ -180,7 +177,7 @@ export default function TermsOfServicePage() {
                 1. Purpose of the Website
               </h2>
               <p>
-                This website is a professional portfolio and tech blog developed by <strong>Omar Alejandro Morales Mendoza</strong>. Its purpose is to showcase software engineering projects, publish informative articles, and offer an integrated tool for scheduling professional meetings.
+                This website is a professional portfolio developed by <strong>Omar Alejandro Morales Mendoza</strong>. Its purpose is to showcase software engineering projects and offer an integrated tool for scheduling professional meetings.
               </p>
             </section>
 
@@ -201,9 +198,6 @@ export default function TermsOfServicePage() {
                 <li>
                   <strong>Meeting Bookings:</strong> The user agrees to provide truthful and valid contact information when booking appointments. False, abusive, or malicious bookings are strictly prohibited.
                 </li>
-                <li>
-                  <strong>Blog Participation:</strong> The user is solely responsible for any comments posted on the blog. Spam, offensive or discriminatory language, or content that violates third-party copyright will not be tolerated. We reserve the right to delete any inappropriate comment immediately.
-                </li>
               </ul>
             </section>
 
@@ -212,7 +206,7 @@ export default function TermsOfServicePage() {
                 4. Disclaimer of Warranties and Limitation of Liability
               </h2>
               <p style={{ marginBottom: "0.5rem" }}>
-                This website, its booking tools, and the blog are provided on an "as is" basis, without warranties of constant availability or lack of errors outside of our control:
+                This website and its booking tools are provided on an "as is" basis, without warranties of constant availability or lack of errors outside of our control:
               </p>
               <ul style={{ paddingLeft: "1.5rem", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                 <li>The owner is not liable for direct or indirect damages resulting from platform downtime or server issues with Supabase, Google Calendar, or Vercel.</li>

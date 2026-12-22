@@ -79,7 +79,7 @@ export default function PrivacyPolicyPage() {
           marginBottom: "2rem",
         }}
       >
-        {isEs ? "Última actualización: Julio 2026" : "Last updated: July 2026"}
+        {isEs ? "Última actualización: Diciembre 2026" : "Last updated: December 2026"}
       </p>
 
       <div
@@ -154,9 +154,10 @@ export default function PrivacyPolicyPage() {
                 }}
               >
                 <li>
-                  <strong>Autenticación con Google (Google OAuth):</strong> Si
-                  decide iniciar sesión en el blog para comentar o dejar
-                  reacciones, recopilamos su nombre, dirección de correo
+                  <strong>Autenticación con Google (Google
+                  OAuth):</strong> Si verifica su cuenta para
+                  agendar una reunión, recopilamos su nombre,
+                  dirección de correo
                   electrónico y foto de perfil.
                 </li>
                 <li>
@@ -198,10 +199,7 @@ export default function PrivacyPolicyPage() {
                 <li>
                   Agendar y sincronizar citas directamente en Google Calendar.
                 </li>
-                <li>
-                  Gestionar y publicar comentarios y reacciones de forma
-                  legítima en las publicaciones del blog.
-                </li>
+                <li>Verificar la identidad de quien agenda una reunión.</li>
                 <li>
                   Atender solicitudes, dudas o propuestas de colaboración
                   técnica recibidas.
@@ -258,8 +256,9 @@ export default function PrivacyPolicyPage() {
                 5. Conservación de Datos
               </h2>
               <p>
-                Los datos de comentarios permanecerán públicos en el blog
-                mientras el post esté activo. Los datos de reservas se
+                Los comentarios publicados antes en el blog ya
+                no se muestran en el sitio y puede solicitar su
+                eliminación. Los datos de reservas se
                 mantendrán por un plazo máximo de un año posterior al evento
                 para efectos de seguimiento profesional, o bien, hasta que
                 solicite su eliminación.
@@ -279,8 +278,9 @@ export default function PrivacyPolicyPage() {
               <p>
                 Usted tiene pleno derecho a acceder, rectificar, cancelar u
                 oponerse al tratamiento de sus datos personales. Puede solicitar
-                de manera gratuita la eliminación de su cuenta, sus comentarios
-                en el blog o la cancelación de citas enviando un correo
+                de manera gratuita la eliminación de su cuenta,
+                sus comentarios anteriores en el blog o la
+                cancelación de citas enviando un correo
                 electrónico directamente a{" "}
                 <a
                   href={`mailto:${EMAIL_ADDRESS}`}
@@ -374,9 +374,10 @@ export default function PrivacyPolicyPage() {
                 }}
               >
                 <li>
-                  <strong>Google Authentication (Google OAuth):</strong> If you
-                  choose to log into the blog to comment or leave reactions, we
-                  collect your name, email address, and profile picture.
+                  <strong>Google Authentication (Google
+                  OAuth):</strong> If you verify your account
+                  to schedule a meeting, we collect your name,
+                  email address, and profile picture.
                 </li>
                 <li>
                   <strong>Booking Form (Google Calendar):</strong> When
@@ -416,10 +417,7 @@ export default function PrivacyPolicyPage() {
                   To schedule and synchronize meetings directly in Google
                   Calendar.
                 </li>
-                <li>
-                  To manage and publish comments and reactions legitimately on
-                  the blog.
-                </li>
+                <li>To verify the identity of whoever books a meeting.</li>
                 <li>
                   To answer requests, inquiries, or professional collaboration
                   proposals.
@@ -475,8 +473,10 @@ export default function PrivacyPolicyPage() {
                 5. Data Retention
               </h2>
               <p>
-                Comments data will remain public on the blog while the post is
-                active. Booking details will be kept for a maximum of one year
+                Comments previously posted on the blog are no
+                longer shown on the site, and you can request
+                their deletion. Booking details will be kept for
+                a maximum of one year
                 following the event for professional follow-up purposes, or
                 until you request their deletion.
               </p>
@@ -495,7 +495,7 @@ export default function PrivacyPolicyPage() {
               <p>
                 You have the full right to access, rectify, cancel, or object to
                 the processing of your personal data. You can request the
-                deletion of your account, blog comments, or scheduled meetings
+                deletion of your account, past blog comments, or scheduled meetings
                 at any time and free of charge by writing to{" "}
                 <a
                   href={`mailto:${EMAIL_ADDRESS}`}

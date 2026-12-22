@@ -147,12 +147,6 @@ export const translations = {
       title: "Lo que suelen preguntarme",
       items: FAQ_ES,
     },
-    blog: {
-      title: "Blog Técnico",
-      subtitle: "Compartiendo conocimientos sobre desarrollo web, mobile y arquitectura de software.",
-      backBtn: "Volver al Inicio",
-      backToBlog: "Volver al Blog",
-    },
     booking: {
       title: "Agendar una Reunión",
       subtitle: "Selecciona un espacio y conectemos.",
@@ -393,12 +387,6 @@ export const translations = {
       services: "Services",
       process: "Process",
       cta: "Book a call",
-    },
-    blog: {
-      title: "Technical Blog",
-      subtitle: "Sharing knowledge about web development, mobile apps, and software architecture.",
-      backBtn: "Back to Home",
-      backToBlog: "Back to Blog",
     },
     booking: {
       title: "Schedule a Meeting",

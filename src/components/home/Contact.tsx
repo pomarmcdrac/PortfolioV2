@@ -163,7 +163,7 @@ export default function Contact() {
       <footer className={styles.footer}>
         <span>© {new Date().getFullYear()} Omar Morales, McDrac</span>
         <div>
-          <Link href="/blog">Blog</Link>
+          
           <a href="https://github.com/pomarmcdrac" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>

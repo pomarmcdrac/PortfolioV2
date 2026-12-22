@@ -814,9 +814,9 @@ export async function getScheduleConfig(): Promise<any> {
       end: brk.end || brk.endTime,
     }));
 
-    // Extract just the dates from blocked dates
-    const blockedDatesStrings = (blockedDatesData || []).map(
-      (bd: any) => bd.date,
+    // Extract just the dates (YYYY-MM-DD); the backend returns full timestamps
+    const blockedDatesStrings = (blockedDatesData || []).map((bd: any) =>
+      String(bd.date).slice(0, 10),
     );
 
     return {

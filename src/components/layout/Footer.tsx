@@ -2,12 +2,17 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const { language } = useLanguage();
   const isEs = language === "ES";
+  const pathname = usePathname();
+
+  // El sitio público usa SiteFooter; este pie queda para el panel.
+  if (!pathname?.startsWith("/admin")) return null;
 
   return (
     <footer

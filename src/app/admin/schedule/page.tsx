@@ -21,6 +21,7 @@ import {
   getBlockedDates,
   createBlockedDate,
   deleteBlockedDate,
+  getGoogleCalendarAuthUrl,
 } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
@@ -29,6 +30,7 @@ export default function ScheduleAdminPage() {
   const { t, language } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [connecting, setConnecting] = useState(false);
   const [status, setStatus] = useState<{
     type: "success" | "error";
     message: string;
@@ -111,6 +113,23 @@ export default function ScheduleAdminPage() {
       setStatus({ type: "error", message: t.admin.schedule.connectionError });
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleConnectCalendar() {
+    setConnecting(true);
+    setStatus(null);
+    try {
+      window.location.assign(await getGoogleCalendarAuthUrl());
+    } catch (error) {
+      setStatus({
+        type: "error",
+        message:
+          error instanceof Error
+            ? error.message
+            : t.admin.schedule.connectionError,
+      });
+      setConnecting(false);
     }
   }
 
@@ -235,6 +254,38 @@ export default function ScheduleAdminPage() {
       </header>
 
       <div className="grid-container">
+        {/* Google Calendar */}
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="glass-card"
+        >
+          <div className="card-header">
+            <Calendar className="card-icon" />
+            <h2>Google Calendar</h2>
+          </div>
+          <div className="calendar-row">
+            <p>
+              Conecta la cuenta de Google donde quieres ver tus citas. Las
+              reservas se agregarán a ese calendario y no se ofrecerán los
+              horarios que ya tengas ocupados.
+            </p>
+            <button
+              onClick={handleConnectCalendar}
+              disabled={connecting}
+              className="btn-connect"
+            >
+              {connecting ? (
+                <>
+                  <Loader2 className="spinner" size={18} /> Conectando...
+                </>
+              ) : (
+                "Conectar Google Calendar"
+              )}
+            </button>
+          </div>
+        </motion.section>
+
         {/* Configuración General */}
         <motion.section
           initial={{ opacity: 0, y: 20 }}
@@ -652,6 +703,37 @@ export default function ScheduleAdminPage() {
           font-size: 1.25rem;
           font-weight: 700;
           margin: 0;
+        }
+
+        /* Google Calendar */
+        .calendar-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1.5rem;
+        }
+
+        .calendar-row p {
+          flex: 1 1 320px;
+        }
+
+        .btn-connect {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.9rem 1.5rem;
+          border-radius: 12px;
+          border: 1px solid rgba(56, 189, 248, 0.3);
+          background: rgba(56, 189, 248, 0.15);
+          color: var(--color-primary);
+          font-weight: 600;
+          cursor: pointer;
+        }
+
+        .btn-connect:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
         }
 
         /* Inputs */

@@ -956,3 +956,23 @@ export async function deleteBlockedDate(id: string): Promise<boolean> {
     return false;
   }
 }
+
+/**
+ * Get the Google authorization URL that connects the admin's calendar
+ */
+export async function getGoogleCalendarAuthUrl(): Promise<string> {
+  const response = await fetch(
+    `${getBaseUrl()}/booking/google-calendar/auth`,
+    { headers: { ...getAuthHeader() } },
+  );
+
+  if (response.status === 401) {
+    throw new Error("Tu sesión venció. Vuelve a iniciar sesión en el panel.");
+  }
+
+  const data = extractResult(await response.json().catch(() => null));
+  if (!response.ok || typeof data?.url !== "string") {
+    throw new Error("No se pudo iniciar la conexión con Google Calendar.");
+  }
+  return data.url;
+}

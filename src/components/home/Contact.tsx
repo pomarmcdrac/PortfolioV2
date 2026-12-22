@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { useLanguage } from "@/context/LanguageContext";
 import { sendEmail } from "@/lib/api";
 import { PHONE, WHATSAPP_URL } from "@/lib/site";
+import SiteFooter from "@/components/site/SiteFooter";
 import styles from "./home.module.css";
 
 type FormData = { name: string; email: string; message: string };
@@ -134,9 +135,8 @@ function ContactForm() {
 }
 
 export default function Contact() {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const c = t.home.contact;
-  const es = language === "ES";
   return (
     <section id="contact" className={styles.contact}>
       <img src="/home/silueta-noche.svg" alt="" width={824} height={684} loading="lazy" />
@@ -160,20 +160,7 @@ export default function Contact() {
         </div>
         <ContactForm />
       </div>
-      <footer className={styles.footer}>
-        <span>© {new Date().getFullYear()} Omar Morales, McDrac</span>
-        <div>
-          
-          <a href="https://github.com/pomarmcdrac" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-          <a href="https://linkedin.com/in/omaramorales" target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
-          <Link href="/privacy">{es ? "Privacidad" : "Privacy"}</Link>
-          <Link href="/terms">{es ? "Condiciones" : "Terms"}</Link>
-        </div>
-      </footer>
+      <SiteFooter />
     </section>
   );
 }

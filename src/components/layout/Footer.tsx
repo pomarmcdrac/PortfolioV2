@@ -11,8 +11,8 @@ export default function Footer() {
   const isEs = language === "ES";
   const pathname = usePathname();
 
-  // La home trae su propio pie dentro de la sección de contacto.
-  if (pathname === "/") return null;
+  // El sitio público usa SiteFooter; este pie queda para el panel.
+  if (!pathname?.startsWith("/admin")) return null;
 
   return (
     <footer

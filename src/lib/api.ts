@@ -368,6 +368,29 @@ export async function login(
 }
 
 /**
+ * Exchange a Supabase Google session for a panel session
+ */
+export async function loginWithGoogleSession(
+  accessToken: string,
+): Promise<void> {
+  const response = await fetch(`${getBaseUrl()}/auth/google`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ accessToken }),
+  });
+
+  const data = extractResult(await response.json().catch(() => null));
+  if (!response.ok || typeof data?.access_token !== "string") {
+    throw new Error(
+      response.status === 401
+        ? "Esta cuenta de Google no tiene acceso al panel."
+        : "No se pudo iniciar sesión con Google. Inténtalo de nuevo.",
+    );
+  }
+  localStorage.setItem("auth_token", data.access_token);
+}
+
+/**
  * Upload an image to the API
  */
 export async function uploadImage(file: File): Promise<string | null> {

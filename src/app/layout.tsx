@@ -69,10 +69,6 @@ export const metadata: Metadata = {
       "Apps, sistemas web y automatizaciones que hacen crecer tu negocio. Agenda una llamada gratis.",
     images: ["/og.png"],
   },
-  icons: {
-    icon: "/logo.png",
-    apple: "/apple-icon.png",
-  },
 };
 
 import Footer from "@/components/layout/Footer";

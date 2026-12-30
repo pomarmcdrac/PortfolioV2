@@ -97,6 +97,8 @@ export async function POST(request: Request) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        // La API vuelve a comprobar la sesión y toma de ahí el correo
+        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify({
         firstName,

@@ -1,20 +1,12 @@
 :root {
-  /* McDrac Brand Palette */
-  /* Extracted from the Dragon Logo */
-  --hue-brand: 200; /* Cyan/Blue base */
-
-  /* Theme Colors */
-  --color-background: #051020; /* Deep Navy from logo background */
-  --color-surface: #0b192e; /* Slightly lighter navy for cards */
-  --color-foreground: #e6f1ff; /* Ice white for text */
-
-  /* The Dragon's Glow */
-  --color-primary: #38bdf8; /* Electric Blue/Cyan */
-  --color-primary-glow: rgba(56, 189, 248, 0.4);
-
-  --color-secondary: #00e0ff; /* Bright Neon Cyan Accent */
-
-  --font-main: var(--font-nunito), "Nunito", sans-serif;
+  /* Paleta del panel; el sitio público la define en home.module.css */
+  --color-background: #07182c;
+  --color-surface: #0b2744;
+  --color-line: #1f4668;
+  --color-field: #5f8bab;
+  --color-foreground: #eaf5fc;
+  --color-muted: #a9c6da;
+  --color-primary: #4db8f2;
 }
 
 html,
@@ -24,11 +16,9 @@ body {
   min-height: 100%;
 }
 
-/* Force Dark Mode aesthetic always for this premium feel */
 body {
   color: var(--color-foreground);
   background: var(--color-background);
-  font-family: var(--font-main);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
@@ -58,7 +48,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 800;
   line-height: 1.2;
   margin-bottom: 1rem;
   letter-spacing: -0.02em;
@@ -92,3 +83,19 @@ h3 {
   transition: transform 0.2s ease;
 }
 .whatsapp-fab:hover { transform: scale(1.08); }
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #f28a2e;
+  outline-offset: 3px;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}

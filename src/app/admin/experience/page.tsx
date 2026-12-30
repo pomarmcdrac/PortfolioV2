@@ -127,7 +127,7 @@ export default function AdminExperience() {
   return (
     <div
       style={{
-        padding: "2rem",
+        
         maxWidth: "1200px",
         margin: "0 auto",
         color: "white",
@@ -148,7 +148,7 @@ export default function AdminExperience() {
         {/* Formulario */}
         <div
           style={{
-            background: "rgba(255,255,255,0.05)",
+            background: "var(--color-surface)",
             padding: "1.5rem",
             borderRadius: "16px",
             height: "fit-content",
@@ -380,9 +380,9 @@ export default function AdminExperience() {
               disabled={submitting}
               style={{
                 background: editingId
-                  ? "var(--color-secondary)"
+                  ? "var(--color-primary)"
                   : "var(--color-primary)",
-                color: "black",
+                color: "var(--color-background)",
                 padding: "0.8rem",
                 borderRadius: "8px",
                 border: "none",
@@ -420,10 +420,10 @@ export default function AdminExperience() {
               <div
                 key={item.id}
                 style={{
-                  background: "rgba(0,0,0,0.3)",
+                  background: "var(--color-surface)",
                   padding: "1.5rem",
                   borderRadius: "12px",
-                  border: `1px solid ${editingId === item.id ? "var(--color-secondary)" : "rgba(255,255,255,0.1)"}`,
+                  border: `1px solid ${editingId === item.id ? "var(--color-primary)" : "rgba(255,255,255,0.1)"}`,
                   position: "relative",
                 }}
               >
@@ -439,7 +439,7 @@ export default function AdminExperience() {
                   <button
                     onClick={() => handleEdit(item)}
                     style={{
-                      background: "rgba(255,255,255,0.1)",
+                      background: "var(--color-line)",
                       color: "white",
                       border: "none",
                       padding: "0.5rem",
@@ -453,7 +453,7 @@ export default function AdminExperience() {
                     onClick={() => handleDelete(item.id)}
                     style={{
                       background: "rgba(255,0,0,0.1)",
-                      color: "#ff4444",
+                      color: "#ffb4ab",
                       border: "none",
                       padding: "0.5rem",
                       borderRadius: "8px",
@@ -477,7 +477,7 @@ export default function AdminExperience() {
                   style={{
                     display: "flex",
                     gap: "1rem",
-                    color: "rgba(255,255,255,0.6)",
+                    color: "var(--color-muted)",
                     fontSize: "0.9rem",
                     margin: "0.5rem 0",
                   }}
@@ -503,7 +503,7 @@ export default function AdminExperience() {
                   </span>
                 </div>
                 <p
-                  style={{ color: "rgba(255,255,255,0.8)", lineHeight: "1.5" }}
+                  style={{ color: "var(--color-muted)", lineHeight: "1.5" }}
                 >
                   {item.description}
                 </p>
@@ -514,7 +514,7 @@ export default function AdminExperience() {
                 style={{
                   textAlign: "center",
                   padding: "2rem",
-                  color: "rgba(255,255,255,0.4)",
+                  color: "var(--color-muted)",
                 }}
               >
                 No hay experiencia registrada.
@@ -549,8 +549,8 @@ const inputStyle = {
   width: "100%",
   padding: "0.8rem",
   borderRadius: "8px",
-  background: "#1a1a1a",
-  border: "1px solid rgba(255,255,255,0.1)",
+  background: "var(--color-background)",
+  border: "1px solid var(--color-field)",
   color: "white",
   outline: "none",
   colorScheme: "dark",

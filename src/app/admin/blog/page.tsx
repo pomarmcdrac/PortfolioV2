@@ -10,8 +10,8 @@ const baseInputStyle: any = {
   width: "100%",
   padding: "0.8rem",
   borderRadius: "12px",
-  background: "#1a1a1a",
-  border: "1px solid rgba(255,255,255,0.1)",
+  background: "var(--color-background)",
+  border: "1px solid var(--color-field)",
   color: "white",
   fontSize: "0.9rem",
   outline: "none",
@@ -163,7 +163,7 @@ export default function AdminBlog() {
   return (
     <div
       style={{
-        padding: "2rem",
+        
         maxWidth: "1200px",
         margin: "0 auto",
         color: "white",
@@ -182,7 +182,7 @@ export default function AdminBlog() {
         {/* Formulario */}
         <div
           style={{
-            background: "rgba(255,255,255,0.05)",
+            background: "var(--color-surface)",
             padding: "1.5rem",
             borderRadius: "16px",
             height: "fit-content",
@@ -309,7 +309,7 @@ export default function AdminBlog() {
                   style={{
                     ...baseInputStyle,
                     width: "auto",
-                    background: "rgba(255,255,255,0.1)",
+                    background: "var(--color-line)",
                     display: "flex",
                     alignItems: "center",
                     gap: "0.5rem",
@@ -401,9 +401,9 @@ export default function AdminBlog() {
               disabled={submitting}
               style={{
                 background: editingId
-                  ? "var(--color-secondary)"
+                  ? "var(--color-primary)"
                   : "var(--color-primary)",
-                color: "black",
+                color: "var(--color-background)",
                 padding: "0.8rem",
                 borderRadius: "8px",
                 border: "none",
@@ -445,10 +445,10 @@ export default function AdminBlog() {
               <div
                 key={blog.id || blog.slug}
                 style={{
-                  background: "rgba(0,0,0,0.3)",
+                  background: "var(--color-surface)",
                   padding: "1.5rem",
                   borderRadius: "12px",
-                  border: `1px solid ${editingId === (blog.id || blog.slug) ? "var(--color-secondary)" : "rgba(255,255,255,0.1)"}`,
+                  border: `1px solid ${editingId === (blog.id || blog.slug) ? "var(--color-primary)" : "rgba(255,255,255,0.1)"}`,
                   position: "relative",
                 }}
               >
@@ -459,7 +459,7 @@ export default function AdminBlog() {
                       borderRadius: "8px",
                       overflow: "hidden",
                       marginBottom: "1rem",
-                      background: "rgba(0,0,0,0.2)",
+                      background: "var(--color-background)",
                       display: "flex",
                       justifyContent: "center",
                       alignItems: "center",
@@ -500,7 +500,7 @@ export default function AdminBlog() {
                     <span
                       style={{
                         fontSize: "0.8rem",
-                        color: "rgba(255,255,255,0.5)",
+                        color: "var(--color-muted)",
                       }}
                     >
                       {blog.date} • {blog.slug}
@@ -511,7 +511,7 @@ export default function AdminBlog() {
                     <button
                       onClick={() => handleEdit(blog)}
                       style={{
-                        background: "rgba(255,255,255,0.1)",
+                        background: "var(--color-line)",
                         color: "white",
                         border: "none",
                         padding: "0.5rem",
@@ -525,7 +525,7 @@ export default function AdminBlog() {
                       onClick={() => handleDelete(blog.id || blog.slug)}
                       style={{
                         background: "rgba(255,0,0,0.1)",
-                        color: "#ff4444",
+                        color: "#ffb4ab",
                         border: "none",
                         padding: "0.5rem",
                         borderRadius: "8px",
@@ -539,7 +539,7 @@ export default function AdminBlog() {
 
                 <p
                   style={{
-                    color: "rgba(255,255,255,0.7)",
+                    color: "var(--color-muted)",
                     fontSize: "0.9rem",
                     margin: "0.5rem 0",
                     lineHeight: "1.5",
@@ -562,7 +562,7 @@ export default function AdminBlog() {
                         key={tag}
                         style={{
                           fontSize: "0.75rem",
-                          background: "rgba(255,255,255,0.1)",
+                          background: "var(--color-line)",
                           padding: "0.2rem 0.6rem",
                           borderRadius: "99px",
                         }}
@@ -578,7 +578,7 @@ export default function AdminBlog() {
                 style={{
                   textAlign: "center",
                   padding: "2rem",
-                  color: "rgba(255,255,255,0.4)",
+                  color: "var(--color-muted)",
                 }}
               >
                 No hay posts publicados.

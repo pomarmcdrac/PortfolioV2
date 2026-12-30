@@ -17,8 +17,8 @@ const baseInputStyle = {
   width: "100%",
   padding: "0.8rem",
   borderRadius: "12px",
-  background: "#1a1a1a",
-  border: "1px solid rgba(255,255,255,0.1)",
+  background: "var(--color-background)",
+  border: "1px solid var(--color-field)",
   color: "white",
   fontSize: "0.9rem",
   outline: "none",
@@ -181,7 +181,7 @@ export default function AdminProjects() {
   return (
     <div
       style={{
-        padding: "2rem",
+        
         maxWidth: "1200px",
         margin: "0 auto",
         color: "white",
@@ -202,7 +202,7 @@ export default function AdminProjects() {
         {/* Formulario */}
         <div
           style={{
-            background: "rgba(255,255,255,0.05)",
+            background: "var(--color-surface)",
             padding: "1.5rem",
             borderRadius: "16px",
             height: "fit-content",
@@ -225,7 +225,7 @@ export default function AdminProjects() {
               <button
                 onClick={resetForm}
                 style={{
-                  background: "rgba(255,255,255,0.1)",
+                  background: "var(--color-line)",
                   border: "none",
                   color: "white",
                   padding: "0.4rem 0.8rem",
@@ -510,7 +510,7 @@ export default function AdminProjects() {
 
             <div
               style={{
-                border: "2px dashed rgba(255,255,255,0.1)",
+                border: "2px dashed var(--color-field)",
                 padding: "1rem",
                 borderRadius: "12px",
                 textAlign: "center",
@@ -518,8 +518,8 @@ export default function AdminProjects() {
             >
               <label style={{ cursor: "pointer", display: "block" }}>
                 {formData.imageUrl
-                  ? "✅ Imagen subida"
-                  : "📁 Subir Imagen (Cloudinary)"}
+                  ? "Imagen subida"
+                  : "Subir imagen"}
                 <input
                   type="file"
                   onChange={handleFileUpload}
@@ -534,9 +534,9 @@ export default function AdminProjects() {
               disabled={submitting}
               style={{
                 background: editingId
-                  ? "var(--color-secondary)"
+                  ? "var(--color-primary)"
                   : "var(--color-primary)",
-                color: "black",
+                color: "var(--color-background)",
                 padding: "0.8rem",
                 borderRadius: "8px",
                 border: "none",
@@ -574,10 +574,10 @@ export default function AdminProjects() {
               <div
                 key={project.id}
                 style={{
-                  background: "rgba(0,0,0,0.3)",
+                  background: "var(--color-surface)",
                   padding: "1.5rem",
                   borderRadius: "12px",
-                  border: `1px solid ${editingId === project.id ? "var(--color-secondary)" : "rgba(255,255,255,0.1)"}`,
+                  border: `1px solid ${editingId === project.id ? "var(--color-primary)" : "rgba(255,255,255,0.1)"}`,
                   position: "relative",
                   display: "flex",
                   gap: "1rem",
@@ -617,7 +617,7 @@ export default function AdminProjects() {
                       <button
                         onClick={() => handleEdit(project)}
                         style={{
-                          background: "rgba(255,255,255,0.1)",
+                          background: "var(--color-line)",
                           color: "white",
                           border: "none",
                           padding: "0.5rem",
@@ -634,7 +634,7 @@ export default function AdminProjects() {
                         onClick={() => handleDelete(project.id)}
                         style={{
                           background: "rgba(255,0,0,0.1)",
-                          color: "#ff4444",
+                          color: "#ffb4ab",
                           border: "none",
                           padding: "0.5rem",
                           borderRadius: "8px",
@@ -648,7 +648,7 @@ export default function AdminProjects() {
                   <span
                     style={{
                       fontSize: "0.8rem",
-                      background: "rgba(255,255,255,0.1)",
+                      background: "var(--color-line)",
                       padding: "0.2rem 0.6rem",
                       borderRadius: "99px",
                       marginTop: "0.3rem",
@@ -659,7 +659,7 @@ export default function AdminProjects() {
                   </span>
                   <p
                     style={{
-                      color: "rgba(255,255,255,0.7)",
+                      color: "var(--color-muted)",
                       fontSize: "0.9rem",
                       margin: "0.5rem 0",
                     }}
@@ -712,7 +712,7 @@ export default function AdminProjects() {
                 style={{
                   textAlign: "center",
                   padding: "2rem",
-                  color: "rgba(255,255,255,0.4)",
+                  color: "var(--color-muted)",
                 }}
               >
                 No hay proyectos registrados.

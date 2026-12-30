@@ -1,4 +1,3 @@
-import { siteFonts } from "@/lib/fonts";
 import home from "@/components/home/home.module.css";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
@@ -13,7 +12,7 @@ export default function SiteShell({
   showCta?: boolean;
 }) {
   return (
-    <div className={`${siteFonts} ${home.page} ${styles.shell}`}>
+    <div className={`${home.page} ${styles.shell}`}>
       <SiteHeader showCta={showCta} />
       <main className={styles.main}>{children}</main>
       <SiteFooter />

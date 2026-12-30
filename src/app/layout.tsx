@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nunito, Great_Vibes } from "next/font/google";
+import { Nunito } from "next/font/google";
 import "./globals.css";
 import JsonLd from "@/components/seo/JsonLd";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
@@ -16,13 +16,6 @@ import {
   SOCIAL_LINKS,
   TECH,
 } from "@/lib/site";
-
-const greatVibes = Great_Vibes({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-script",
-  display: "swap",
-});
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -75,10 +68,6 @@ export const metadata: Metadata = {
     description:
       "Apps, sistemas web y automatizaciones que hacen crecer tu negocio. Agenda una llamada gratis.",
     images: ["/og.png"],
-  },
-  icons: {
-    icon: "/logo.png",
-    apple: "/apple-icon.png",
   },
 };
 
@@ -172,7 +161,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${nunito.className} ${greatVibes.variable}`}
+        className={nunito.className}
         style={{
           display: "flex",
           flexDirection: "column",

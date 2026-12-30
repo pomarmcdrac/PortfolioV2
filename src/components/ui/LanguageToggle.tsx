@@ -13,8 +13,8 @@ export default function LanguageToggle() {
     setLanguage(newLang);
   };
 
-  // En la home el idioma vive en la barra de navegación.
-  if (pathname === "/") return null;
+  // En el sitio público el idioma vive en la barra de navegación.
+  if (!pathname?.startsWith("/admin")) return null;
 
   return (
     <button

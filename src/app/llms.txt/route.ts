@@ -1,4 +1,4 @@
-import { getBlogs } from "@/lib/api";
+
 import {
   CITY,
   FAQ_ES,
@@ -16,10 +16,10 @@ import {
 } from "@/lib/site";
 
 // /llms.txt: resumen en Markdown pensado para agentes de IA (llmstxt.org).
-export const revalidate = 3600;
+export const dynamic = "force-static";
 
-export async function GET() {
-  const posts = (await getBlogs()).filter((p) => p?.slug && p.published !== false);
+export function GET() {
+  
 
   const lines = [
     `# ${SITE_NAME}`,
@@ -62,8 +62,8 @@ export async function GET() {
     "",
     `- [Sitio](${SITE_URL}): servicios, casos reales y contacto`,
     `- [Agendar llamada gratis](${SITE_URL}/booking)`,
-    `- [Blog](${SITE_URL}/blog)`,
-    ...posts.map((p) => `- [${p.titleEs || p.title}](${SITE_URL}/blog/${p.slug})`),
+    
+    
     ...SOCIAL_LINKS.map((u) => `- ${u}`),
     "",
   ];

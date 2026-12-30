@@ -6,7 +6,6 @@ import { Services, Process, PriceAndAbout, Faq } from "@/components/home/Offer";
 import Contact from "@/components/home/Contact";
 import styles from "@/components/home/home.module.css";
 import JsonLd from "@/components/seo/JsonLd";
-import { siteFonts } from "@/lib/fonts";
 import { FAQ_ES, PRODUCTS, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -42,7 +41,7 @@ const homeLd = {
 
 export default function Home() {
   return (
-    <main className={`${siteFonts} ${styles.page}`}>
+    <main className={styles.page}>
       <JsonLd data={homeLd} />
       <Hero />
       <QuoterDemo />

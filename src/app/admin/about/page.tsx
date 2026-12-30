@@ -77,7 +77,7 @@ export default function AdminAbout() {
   return (
     <div
       style={{
-        padding: "2rem",
+        
         maxWidth: "800px",
         margin: "0 auto",
         color: "white",
@@ -94,7 +94,7 @@ export default function AdminAbout() {
         <div
           style={{
             padding: "0.8rem",
-            background: "rgba(255,255,255,0.1)",
+            background: "var(--color-line)",
             borderRadius: "12px",
           }}
         >
@@ -105,10 +105,10 @@ export default function AdminAbout() {
 
       <div
         style={{
-          background: "rgba(255,255,255,0.05)",
+          background: "var(--color-surface)",
           padding: "2rem",
           borderRadius: "24px",
-          border: "1px solid rgba(255,255,255,0.05)",
+          border: "1px solid var(--color-line)",
         }}
       >
         <form
@@ -315,7 +315,7 @@ export default function AdminAbout() {
             disabled={saving}
             style={{
               background: "var(--color-primary)",
-              color: "black",
+              color: "var(--color-background)",
               padding: "1rem",
               borderRadius: "12px",
               border: "none",
@@ -364,8 +364,8 @@ const inputStyle = {
   width: "100%",
   padding: "1rem",
   borderRadius: "12px",
-  background: "#1a1a1a",
-  border: "1px solid rgba(255,255,255,0.1)",
+  background: "var(--color-background)",
+  border: "1px solid var(--color-field)",
   color: "white",
   outline: "none",
   transition: "border 0.2s",

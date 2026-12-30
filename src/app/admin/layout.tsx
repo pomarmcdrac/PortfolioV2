@@ -1,185 +1,94 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element */
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  LayoutDashboard,
   Briefcase,
+  Calendar,
   Code,
-  User,
+  FileText,
+  LayoutDashboard,
   LogOut,
   Menu,
+  User,
   X,
-  FileText,
-  Calendar,
 } from "lucide-react";
-import { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import styles from "./admin.module.css";
 
-export default function AdminLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const NAV_ITEMS = [
+  { id: "schedule", path: "/admin/schedule", icon: Calendar },
+  { id: "projects", path: "/admin/projects", icon: LayoutDashboard },
+  { id: "experience", path: "/admin/experience", icon: Briefcase },
+  { id: "skills", path: "/admin/skills", icon: Code },
+  { id: "blog", path: "/admin/blog", icon: FileText },
+  { id: "about", path: "/admin/about", icon: User },
+] as const;
+
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const { t, language, setLanguage } = useLanguage();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const es = language === "ES";
+  const nav = t.admin.nav;
 
-  const handleLogout = () => {
+  if (pathname === "/admin") return <>{children}</>;
+
+  const logout = () => {
     localStorage.removeItem("auth_token");
     router.push("/admin");
   };
 
-  const navItems = [
-    { name: "Proyectos", path: "/admin/projects", icon: LayoutDashboard },
-    { name: "Experiencia", path: "/admin/experience", icon: Briefcase },
-    { name: "Habilidades", path: "/admin/skills", icon: Code },
-    { name: "Blog", path: "/admin/blog", icon: FileText },
-    { name: "Horarios", path: "/admin/schedule", icon: Calendar },
-    { name: "Sobre Mí", path: "/admin/about", icon: User },
-  ];
-
-  if (pathname === "/admin") return <>{children}</>;
-
   return (
-    <div
-      style={{
-        display: "flex",
-        minHeight: "100vh",
-        background: "var(--color-background)",
-      }}
-    >
-      {/* Mobile Menu Button */}
-      <button
-        onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-        style={{
-          position: "fixed",
-          top: "1rem",
-          left: "1rem",
-          zIndex: 100,
-          background: "var(--color-surface)",
-          border: "1px solid rgba(255,255,255,0.1)",
-          padding: "0.5rem",
-          borderRadius: "8px",
-          color: "white",
-          display: "none", // Hidden by default, shown in CSS
-        }}
-        className="mobile-menu-btn"
-      >
-        {isSidebarOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
-
-      {/* Sidebar */}
-      <aside
-        className={`admin-sidebar ${isSidebarOpen ? "open" : ""}`}
-        style={{
-          width: "260px",
-          background: "var(--color-surface)",
-          borderRight: "1px solid rgba(255,255,255,0.05)",
-          padding: "2rem",
-          display: "flex",
-          flexDirection: "column",
-          position: "sticky",
-          top: 0,
-          height: "100vh",
-        }}
-      >
-        <div style={{ marginBottom: "3rem", paddingLeft: "0.5rem" }}>
-          <h1
-            style={{
-              fontSize: "1.5rem",
-              background:
-                "linear-gradient(to right, #fff, var(--color-primary))",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              fontWeight: "800",
-            }}
+    <div className={styles.shell}>
+      <aside className={styles.sidebar}>
+        <div className={styles.bar}>
+          <Link href="/" className={styles.brand} translate="no">
+            <img src="/home/dragon-marca.webp" alt="" width={46} height={38} />
+            McDrac
+          </Link>
+          <button
+            type="button"
+            className={styles.menuButton}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-controls="admin-menu"
+            aria-label={menuOpen ? nav.close : nav.open}
           >
-            Admin Panel
-          </h1>
+            {menuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+          </button>
         </div>
 
-        <nav
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "0.5rem",
-            flex: 1,
-          }}
-        >
-          {navItems.map((item) => {
-            const isActive = pathname === item.path;
-            const Icon = item.icon;
-            return (
+        <div id="admin-menu" className={`${styles.menu} ${menuOpen ? styles.menuOpen : ""}`}>
+          <nav className={styles.nav} aria-label={nav.label}>
+            {NAV_ITEMS.map(({ id, path, icon: Icon }) => (
               <Link
-                key={item.path}
-                href={item.path}
-                onClick={() => setIsSidebarOpen(false)}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.8rem",
-                  padding: "0.8rem 1rem",
-                  borderRadius: "12px",
-                  color: isActive ? "black" : "rgba(255,255,255,0.6)",
-                  background: isActive ? "var(--color-primary)" : "transparent",
-                  fontWeight: isActive ? "bold" : "normal",
-                  transition: "all 0.2s ease",
-                  textDecoration: "none",
-                }}
+                key={id}
+                href={path}
+                aria-current={pathname === path ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
               >
-                <Icon size={20} />
-                {item.name}
+                <Icon size={20} aria-hidden="true" />
+                {nav[id]}
               </Link>
-            );
-          })}
-        </nav>
-
-        <button
-          onClick={handleLogout}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "0.8rem",
-            padding: "0.8rem 1rem",
-            background: "rgba(255, 68, 68, 0.1)",
-            color: "#ff4444",
-            border: "none",
-            borderRadius: "12px",
-            cursor: "pointer",
-            marginTop: "auto",
-            fontWeight: "600",
-            transition: "background 0.2s",
-          }}
-        >
-          <LogOut size={20} /> Cerrar Sesión
-        </button>
+            ))}
+          </nav>
+          <div className={styles.session}>
+            <button type="button" onClick={() => setLanguage(es ? "EN" : "ES")}>
+              {es ? "English" : "Español"}
+            </button>
+            <button type="button" onClick={logout}>
+              <LogOut size={20} aria-hidden="true" />
+              {nav.logout}
+            </button>
+          </div>
+        </div>
       </aside>
 
-      {/* Main Content */}
-      <main style={{ flex: 1, width: "100%", padding: "2rem" }}>
-        {children}
-      </main>
-
-      <style jsx global>{`
-        @media (max-width: 768px) {
-          .admin-sidebar {
-            position: fixed;
-            left: -260px;
-            z-index: 99;
-            transition: left 0.3s ease;
-          }
-          .admin-sidebar.open {
-            left: 0;
-            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
-          }
-          .mobile-menu-btn {
-            display: block !important;
-          }
-          main {
-            padding-top: 5rem !important;
-          }
-        }
-      `}</style>
+      <main className={styles.main}>{children}</main>
     </div>
   );
 }

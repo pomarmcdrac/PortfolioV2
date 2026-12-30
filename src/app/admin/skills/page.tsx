@@ -15,8 +15,8 @@ const baseInputStyle: any = {
   width: "100%",
   padding: "0.8rem",
   borderRadius: "12px",
-  background: "#1a1a1a",
-  border: "1px solid rgba(255,255,255,0.1)",
+  background: "var(--color-background)",
+  border: "1px solid var(--color-field)",
   color: "white",
   fontSize: "0.9rem",
   outline: "none",
@@ -148,7 +148,7 @@ export default function AdminSkills() {
   return (
     <div
       style={{
-        padding: "2rem",
+        
         maxWidth: "1200px",
         margin: "0 auto",
         color: "white",
@@ -169,7 +169,7 @@ export default function AdminSkills() {
         {/* Formulario */}
         <div
           style={{
-            background: "rgba(255,255,255,0.05)",
+            background: "var(--color-surface)",
             padding: "1.5rem",
             borderRadius: "16px",
             height: "fit-content",
@@ -241,7 +241,7 @@ export default function AdminSkills() {
                 <label
                   style={{
                     fontSize: "0.8rem",
-                    color: "#888",
+                    color: "var(--color-muted)",
                     display: "block",
                     marginBottom: "0.3rem",
                   }}
@@ -264,7 +264,7 @@ export default function AdminSkills() {
                 <label
                   style={{
                     fontSize: "0.8rem",
-                    color: "#888",
+                    color: "var(--color-muted)",
                     display: "block",
                     marginBottom: "0.3rem",
                   }}
@@ -287,14 +287,14 @@ export default function AdminSkills() {
 
             <div
               style={{
-                border: "2px dashed rgba(255,255,255,0.1)",
+                border: "2px dashed var(--color-field)",
                 padding: "1rem",
                 borderRadius: "12px",
                 textAlign: "center",
               }}
             >
               <label style={{ cursor: "pointer", display: "block" }}>
-                {formData.icon ? "✅ Icono subido" : "📁 Subir Icono (SVG/PNG)"}
+                {formData.icon ? "Icono subido" : "Subir icono (SVG o PNG)"}
                 <input
                   type="file"
                   onChange={handleFileUpload}
@@ -309,9 +309,9 @@ export default function AdminSkills() {
               disabled={submitting}
               style={{
                 background: editingId
-                  ? "var(--color-secondary)"
+                  ? "var(--color-primary)"
                   : "var(--color-primary)",
-                color: "black",
+                color: "var(--color-background)",
                 padding: "0.8rem",
                 borderRadius: "8px",
                 border: "none",
@@ -353,10 +353,10 @@ export default function AdminSkills() {
               <div
                 key={skill.id}
                 style={{
-                  background: "rgba(0,0,0,0.3)",
+                  background: "var(--color-surface)",
                   padding: "1rem",
                   borderRadius: "12px",
-                  border: `1px solid ${editingId === skill.id ? "var(--color-secondary)" : "rgba(255,255,255,0.1)"}`,
+                  border: `1px solid ${editingId === skill.id ? "var(--color-primary)" : "rgba(255,255,255,0.1)"}`,
                   position: "relative",
                   display: "flex",
                   flexDirection: "column",
@@ -390,7 +390,7 @@ export default function AdminSkills() {
                     onClick={() => handleDelete(skill.id)}
                     style={{
                       background: "none",
-                      color: "#ff4444",
+                      color: "#ffb4ab",
                       border: "none",
                       padding: "0.4rem",
                       borderRadius: "6px",
@@ -412,7 +412,7 @@ export default function AdminSkills() {
                     style={{
                       width: "40px",
                       height: "40px",
-                      background: "rgba(255,255,255,0.1)",
+                      background: "var(--color-line)",
                       borderRadius: "8px",
                     }}
                   />
@@ -423,7 +423,7 @@ export default function AdminSkills() {
                   <span
                     style={{
                       fontSize: "0.8rem",
-                      color: "rgba(255,255,255,0.5)",
+                      color: "var(--color-muted)",
                     }}
                   >
                     {skill.category}
@@ -435,7 +435,7 @@ export default function AdminSkills() {
               <div
                 style={{
                   padding: "2rem",
-                  color: "rgba(255,255,255,0.4)",
+                  color: "var(--color-muted)",
                   gridColumn: "1 / -1",
                   textAlign: "center",
                 }}

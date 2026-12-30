@@ -776,13 +776,16 @@ export async function confirmBooking(token: string): Promise<boolean> {
 }
 
 /**
- * Fetch available slots for a specific date
+ * Fetch the start times of a date where an appointment of that length fits
  */
-export async function getAvailableSlots(date: string): Promise<string[]> {
+export async function getAvailableSlots(
+  date: string,
+  minutes: number,
+): Promise<string[]> {
   const baseUrl = getBaseUrl();
   try {
     const response = await fetch(
-      `${baseUrl}/booking/bookings/available-slots?date=${date}`,
+      `${baseUrl}/booking/bookings/available-slots?date=${date}&duration=${minutes}`,
       {
         headers: {
           ...getAuthHeader(),

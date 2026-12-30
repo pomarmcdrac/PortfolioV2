@@ -48,9 +48,9 @@ const profileOf = (session: Session) => ({
   email: session.user.email || "",
 });
 
-async function loadSlots(date: string): Promise<string[]> {
+async function loadSlots(date: string, minutes: number): Promise<string[]> {
   const [slots, config]: [string[], ScheduleConfig] = await Promise.all([
-    getAvailableSlots(date),
+    getAvailableSlots(date, minutes),
     getScheduleConfig(),
   ]);
   if (config.blockedDates.includes(date)) return [];
@@ -76,8 +76,10 @@ export default function BookingPage() {
   const [topic, setTopic] = useState<Topic | null>(null);
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
-  // Horarios junto con su fecha: si no coincide con la elegida, siguen cargando.
-  const [slots, setSlots] = useState<{ date: string; times: string[] }>({ date: "", times: [] });
+  // Horarios junto con la fecha y duración pedidas: si no coinciden, siguen cargando.
+  const [slots, setSlots] = useState<{ key: string; times: string[] }>({ key: "", times: [] });
+  const duration = topic?.minutes ?? 0;
+  const slotsKey = `${date}/${duration}`;
   const [config, setConfig] = useState<ScheduleConfig | null>(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [phoneTouched, setPhoneTouched] = useState(false);
@@ -119,17 +121,17 @@ export default function BookingPage() {
   }, [authLoading, form, step]);
 
   useEffect(() => {
-    if (!date) return;
+    if (!date || !duration) return;
     let current = true;
-    loadSlots(date)
+    loadSlots(date, duration)
       .catch(() => [])
       .then((times) => {
-        if (current) setSlots({ date, times });
+        if (current) setSlots({ key: `${date}/${duration}`, times });
       });
     return () => {
       current = false;
     };
-  }, [date]);
+  }, [date, duration]);
 
   const goTo = (next: Step) => {
     setStep(next);
@@ -232,7 +234,7 @@ export default function BookingPage() {
         month: "long",
       })
     : "";
-  const loadingSlots = date !== slots.date;
+  const loadingSlots = slotsKey !== slots.key;
   const phoneError = phoneTouched && !isValidPhone(form.phone);
   const stepNumber = { topic: 1, date: 2, details: 3 }[step];
   const minutes = (n: number) => `${n} ${b.summary.minutes}`;
@@ -303,7 +305,10 @@ export default function BookingPage() {
                         key={item.id}
                         type="button"
                         aria-pressed={topic?.id === item.id}
-                        onClick={() => setTopic(item)}
+                        onClick={() => {
+                          setTopic(item);
+                          setTime("");
+                        }}
                       >
                         <strong>{b.topics[item.id]}</strong>
                         <span className={styles.duration}>{minutes(item.minutes)}</span>
